@@ -3,11 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14171C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#17102b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/src/fonts/barlow-condensed-latin-700-italic.woff2"
+    />
     <link rel="stylesheet" href="/src/styles/site.css" />
+    <noscript>
+      <style>
+        .board,
+        .match,
+        .chips,
+        #find .top,
+        #called,
+        .walk,
+        .post,
+        .play,
+        #form,
+        #rbtn,
+        .pad .go {
+          display: none !important;
+        }
+        .hike,
+        .hike .txt {
+          position: static !important;
+          height: auto !important;
+          min-height: 0 !important;
+          width: auto !important;
+        }
+        #hike {
+          display: none;
+        }
+        .hike {
+          padding: 64px clamp(16px, 4vw, 48px);
+          color: #fff !important;
+        }
+        .wrap {
+          height: auto !important;
+        }
+      </style>
+    </noscript>
     <!--page-head-->
   </head>
   <body>

@@ -1,0 +1,38 @@
+#pause {
+  margin-top: 18px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--ground);
+  font-weight: 600;
+}
+#pause:hover {
+  border-color: #fff;
+}
+main:focus {
+  outline: none;
+}
+.plain-header {
+  position: static;
+}
+.lost {
+  min-height: 60svh;
+}
+.lost p {
+  margin-top: 16px;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+.plain {
+  margin-top: 28px;
+  max-width: 60ch;
+}
+.stops-plain {
+  margin-top: 24px;
+  display: grid;
+  gap: 14px;
+  padding-left: 1.2em;
+}

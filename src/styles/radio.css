@@ -1,0 +1,153 @@
+#rbtn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  min-height: 58px;
+  padding: 8px 22px;
+  border: 3px solid #fff;
+  border-radius: 99px;
+  background: #17102b;
+  color: #fff;
+  font: 700 23px/1 'Barlow Condensed';
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#rbtn svg {
+  width: 26px;
+}
+#radio {
+  position: fixed;
+  right: 18px;
+  bottom: 90px;
+  z-index: 51;
+  width: min(420px, calc(100vw - 32px));
+  height: min(600px, calc(100svh - 110px));
+  background: #17102b;
+  color: #fff;
+  border: 3px solid #fff;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.rh {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 12px 12px 18px;
+  background: var(--hot);
+  color: #1b0a05;
+}
+.rh h2 {
+  font-size: 27px;
+  flex: 1;
+}
+.rh button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.eq {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  height: 28px;
+}
+.eq i {
+  width: 4px;
+  height: 7px;
+  background: #1b0a05;
+  border-radius: 2px;
+}
+.talk .eq i {
+  animation: eq 0.34s ease-in-out infinite alternate;
+}
+.eq i:nth-child(2n) {
+  animation-delay: -0.2s !important;
+}
+.eq i:nth-child(3n) {
+  animation-delay: -0.33s !important;
+}
+@keyframes eq {
+  to {
+    height: 27px;
+  }
+}
+#log {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#log li {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.it {
+  background: var(--plum);
+  align-self: flex-start;
+}
+.me {
+  background: #fff;
+  color: #17102b;
+  align-self: flex-end;
+}
+#log a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 600;
+}
+#sug {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+#sug button {
+  min-height: 44px;
+  padding: 5px 13px;
+  border: 2px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  font-size: 16px;
+}
+#sug button:hover {
+  border-color: #fff;
+}
+#rform {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 2px solid var(--line);
+}
+#rq {
+  flex: 1;
+  min-height: 48px;
+  font: 400 17px Barlow;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #17102b;
+  padding: 6px 12px;
+}
+#rform button {
+  min-height: 48px;
+  padding: 4px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--hot);
+  color: #1b0a05;
+  font: 700 21px 'Barlow Condensed';
+}
