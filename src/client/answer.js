@@ -128,6 +128,8 @@ const alias = {
   tenderlens: 'tl',
   tender: 'tl',
   kaggle: 'tl',
+  kanz: 'tl',
+  hackathon: 'tl',
   drivethru: 'dt',
   thru: 'dt',
   faculty: 'fs',

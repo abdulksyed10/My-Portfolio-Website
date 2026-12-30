@@ -95,7 +95,7 @@ export const projects = [
     team: 1,
     field: 'AI and data',
     y: 2026,
-    line: 'AI agents that help a supplier decide whether to bid on a tender. Two of us built it for a Kaggle capstone, and I worked mostly on the workspace, file uploads and Arabic support.',
+    line: 'AI agents that help a supplier decide whether to bid on a tender. Two of us built it for a Kaggle capstone and the Kanz AI Hackathon, where it earned a Gold rating. I worked mostly on the workspace, file uploads and Arabic support.',
     tech: [
       'Python',
       'FastAPI',
