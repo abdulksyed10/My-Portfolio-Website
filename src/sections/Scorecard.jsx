@@ -9,8 +9,8 @@ export function Scorecard() {
             <div>
               <h2>Search the scorecard</h2>
               <p className="lead">
-                Every skill here was used in something I built. Runs count the projects. Search for something
-                I haven't used and see what happens.
+                Runs count the projects that used each skill. DNB means did not bat: I know it, but it isn't
+                in a project here. Search for something I haven't used and see what happens.
               </p>
             </div>
             <svg id="ground" viewBox="0 0 700 260" aria-hidden="true">
@@ -78,8 +78,8 @@ export function Scorecard() {
                   {skills.map((skill) => (
                     <tr key={skill.name}>
                       <th scope="row">{skill.name}</th>
-                      <td>{skill.used.join(', ')}</td>
-                      <td className="num">{skill.used.length}</td>
+                      <td>{skill.used.join(', ') || 'Not in a project here'}</td>
+                      <td className="num">{skill.runs || 'DNB'}</td>
                     </tr>
                   ))}
                 </tbody>

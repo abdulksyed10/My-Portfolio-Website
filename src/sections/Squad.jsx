@@ -5,8 +5,11 @@ export function Squad() {
     <>
       <section className="world soccer" id="projects">
         <div className="in">
-          <h2>The squad: seven projects</h2>
-          <p className="lead">Pass to a player to see the project. Change the formation to sort them.</p>
+          <h2>The squad: {projects.length} projects</h2>
+          <p className="lead">
+            Pass to a player to see the project, change the formation to sort them, or bring someone on from
+            the bench.
+          </p>
           <div className="chips" id="shapes" role="group" aria-label="Formation"></div>
           <div className="match">
             <div id="pitch">
@@ -27,6 +30,10 @@ export function Squad() {
             </div>
             <div id="card" aria-live="polite"></div>
           </div>
+          <div className="dugout">
+            <h3>The bench</h3>
+            <ul id="bench"></ul>
+          </div>
           <noscript>
             {projects.map((project) => (
               <div key={project.id} className="plain">
@@ -37,39 +44,21 @@ export function Squad() {
               </div>
             ))}
           </noscript>
-          <template id="shot-p1">
-            <img
-              src="/images/p1-how-it-works-1440.webp"
-              srcSet="/images/p1-how-it-works-720.webp 720w, /images/p1-how-it-works-1440.webp 1440w"
-              sizes="(max-width: 820px) 92vw, 680px"
-              loading="lazy"
-              width="1440"
-              height="900"
-              alt="P1 Predictions explains its rules: pick, submit before first practice, score points."
-            />
-          </template>
-          <template id="shot-sc">
-            <img
-              src="/images/sharecollectibles-collection-1440.webp"
-              srcSet="/images/sharecollectibles-collection-720.webp 720w, /images/sharecollectibles-collection-1440.webp 1440w"
-              sizes="(max-width: 820px) 92vw, 680px"
-              loading="lazy"
-              width="1440"
-              height="900"
-              alt="A ShareCollectibles collection using demo data, with each entry marked private or public."
-            />
-          </template>
-          <template id="shot-pf">
-            <img
-              src="/images/paintflow-dashboard-1440.webp"
-              srcSet="/images/paintflow-dashboard-720.webp 720w, /images/paintflow-dashboard-1440.webp 1440w"
-              sizes="(max-width: 820px) 92vw, 680px"
-              loading="lazy"
-              width="1440"
-              height="900"
-              alt="The PaintFlow back office using demo data, with stock counts, sales and recent invoices."
-            />
-          </template>
+          {projects
+            .filter((project) => project.shot)
+            .map(({ id, shot: [file, alt] }) => (
+              <template key={id} id={`shot-${id}`}>
+                <img
+                  src={`/images/${file}-1440.webp`}
+                  srcSet={`/images/${file}-720.webp 720w, /images/${file}-1440.webp 1440w`}
+                  sizes="(max-width: 820px) 92vw, 480px"
+                  loading="lazy"
+                  width="1440"
+                  height="900"
+                  alt={alt}
+                />
+              </template>
+            ))}
         </div>
       </section>
     </>

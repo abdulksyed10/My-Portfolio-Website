@@ -18,7 +18,7 @@
   position: relative;
   align-self: start;
   width: 100%;
-  aspect-ratio: 10/8.6;
+  aspect-ratio: 10/9.6;
   container-type: inline-size;
 }
 #grass {
@@ -54,7 +54,7 @@
   min-width: 64px;
 }
 #squad svg {
-  width: calc(clamp(44px, 12.5cqw, 104px) * var(--k));
+  width: calc(clamp(40px, 10.5cqw, 92px) * var(--k));
   display: block;
   filter: drop-shadow(0 6px 0 #0d3b1f55);
   transition: translate 0.2s;
@@ -67,7 +67,7 @@
   background: #0d3b1f;
   padding: 4px 9px;
   border-radius: 5px;
-  font: 600 clamp(15px, 2.9cqw, 21px)/1.05 'Barlow Condensed';
+  font: 600 clamp(14px, 2.7cqw, 20px)/1.05 'Barlow Condensed';
   margin-top: 3px;
   white-space: nowrap;
 }
@@ -91,7 +91,7 @@
   position: absolute;
   top: 0;
   translate: -50% -40%;
-  font: 700 clamp(20px, 3.6cqw, 34px)/1 'Barlow Condensed';
+  font: 700 clamp(16px, 3.6cqw, 34px)/1 'Barlow Condensed';
 }
 #card {
   background: #fff;
@@ -136,4 +136,72 @@
   object-fit: cover;
   object-position: top left;
   border-top: 4px solid #0d3b1f;
+}
+
+#card .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  margin-top: 8px;
+}
+#sub {
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #0d3b1f;
+  color: #fff;
+  font: 600 20px/1 'Barlow Condensed';
+}
+#sub:hover {
+  background: #176b33;
+}
+#card :focus-visible {
+  outline-color: #0d3b1f;
+}
+.dugout {
+  margin-top: 32px;
+  padding: 20px clamp(14px, 2vw, 28px) 18px;
+  border-radius: 16px;
+  background: #0d3b1f;
+}
+.dugout h3 {
+  font-size: 32px;
+}
+#bench {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  list-style: none;
+}
+#bench button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+#bench svg {
+  display: block;
+  width: 62px;
+  transition: translate 0.2s;
+}
+#bench button:hover svg,
+#bench button[aria-pressed='true'] svg {
+  translate: 0 -5px;
+}
+#bench span {
+  margin-top: 4px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font: 600 19px/1.05 'Barlow Condensed';
+}
+#bench button[aria-pressed='true'] span {
+  background: #ffd23f;
+  color: #0d3b1f;
 }

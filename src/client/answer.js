@@ -1,5 +1,6 @@
 // The team radio's answers: a small question matcher over a fixed set of facts. No AI model, no network.
 import { projects as P, skills as S } from '../data/portfolio.js';
+import { edits, isTypo } from './spelling.js';
 const F = [
   {
     id: 'find',
@@ -38,14 +39,14 @@ const F = [
   {
     id: 'edu',
     k: 'education study studied school university degree masters master bachelor gpa uci irvine cal poly pomona graduate graduated college',
-    a: 'M.S. in Software Engineering at UC Irvine, 3.84 GPA, thesis defended in December 2026. Before that, a B.S. in Computer Science at Cal Poly Pomona, summa cum laude with a 3.82 GPA.',
+    a: 'M.S. in Software Engineering at UC Irvine, 3.84 GPA, finished in December 2026. Before that, a B.S. in Computer Science at Cal Poly Pomona, summa cum laude with a 3.82 GPA.',
     go: ['Walk the trail', '#trail'],
     n: ['What did his thesis find?', 'Where does he work?'],
   },
   {
     id: 'built',
     k: 'project projects built build made portfolio best apps show shipped',
-    a: "Start with P1 Predictions, a Formula 1 game more than 100 fans have used. Then ShareCollectibles, a private catalog for collectors, and PaintFlow, a paint shop's storefront and back office.",
+    a: 'Start with P1 Predictions, a Formula 1 game more than 100 fans have used. Then ShareCollectibles, a private catalog for collectors, and Faultline, which traces simulated outages with a neural network he wrote from scratch. The squad has 18 projects in all.',
     go: ['See the squad', '#projects'],
     n: ['Tell me about P1 Predictions', 'Tell me about ShareCollectibles'],
   },
@@ -72,7 +73,7 @@ const F = [
   {
     id: 'know',
     k: 'skills skill know knows stack technologies languages strongest strong best language tech',
-    a: 'Python, SQL, PostgreSQL and Flask are his strongest. He has shipped apps in TypeScript, React, Next.js, React Native and Supabase, using AI coding tools.',
+    a: 'Python, SQL, PostgreSQL and Flask are his strongest. He has shipped apps in TypeScript, React, Next.js, React Native and Supabase, using AI coding tools. He has also built with Java, JavaFX and Django.',
     go: ['Search the scorecard', '#skills'],
     n: ['Does he know Docker?', 'What has he built?'],
   },
@@ -108,21 +109,7 @@ const near = (a, b) =>
   a === b ||
   (a.length > 4 &&
     b.length > 4 &&
-    (a.startsWith(b.slice(0, -1)) || b.startsWith(a.slice(0, -1)) || edit(a, b) < 2));
-function edit(a, b) {
-  if (Math.abs(a.length - b.length) > 1) return 9;
-  let r = [...Array(b.length + 1).keys()];
-  for (let i = 1; i <= a.length; i++) {
-    let p = r[0];
-    r[0] = i;
-    for (let j = 1; j <= b.length; j++) {
-      const t = r[j];
-      r[j] = Math.min(r[j] + 1, r[j - 1] + 1, p + (a[i - 1] !== b[j - 1]));
-      p = t;
-    }
-  }
-  return r[b.length];
-}
+    (a.startsWith(b.slice(0, -1)) || b.startsWith(a.slice(0, -1)) || edits(a, b) < 2));
 const alias = {
   p1: 'p1',
   predictions: 'p1',
@@ -136,14 +123,29 @@ const alias = {
   yolo: 'dr',
   figma: 'fg',
   plugin: 'fg',
+  faultline: 'fl',
+  incident: 'fl',
+  tenderlens: 'tl',
+  tender: 'tl',
+  kaggle: 'tl',
+  drivethru: 'dt',
+  thru: 'dt',
+  faculty: 'fs',
+  nba: 'nb',
+  basketball: 'nb',
+  toxic: 'tx',
+  stock: 'st',
+  stocks: 'st',
+  image: 'im',
+  classifier: 'im',
+  carpool: 'cp',
+  todo: 'td',
 };
 export function answer(q) {
   const all = tok(q),
     w = all.filter((x) => !stop.has(x)),
     low = ' ' + all.join(' ') + ' ';
-  const slip = (a, b) =>
-    a.length > 4 &&
-    (edit(a, b) < 2 || (a.length === b.length && [...a].sort().join() === [...b].sort().join()));
+  const slip = (a, b) => a.length > 4 && isTypo(a, b);
   const sk =
     S.filter((s) => low.includes(' ' + s.name.toLowerCase() + ' ')).sort(
       (a, b) => b.name.length - a.name.length,
@@ -158,7 +160,9 @@ export function answer(q) {
     };
   if (sk)
     return {
-      a: `Yes. ${sk.name} is in ${sk.used.join(', ')}.`,
+      a: sk.used.length
+        ? `Yes. ${sk.name} is in ${sk.used.join(', ').replace(/^E/, 'e')}.`
+        : `Yes, he has used ${sk.name}, though not in the projects on this page.`,
       go: ['Search the scorecard', '#skills'],
       n: ['What else does he know?', 'What has he built?'],
     };
@@ -173,6 +177,7 @@ export function answer(q) {
     }
     if (/\b(find|found|result)/.test(low) && f.id === 'find') s += 0.6;
     if (low.includes(' where ') && f.id === 'edu' && s) s += 0.3;
+    if (/ (he|abdul) stud(y|ied) /.test(low) && f.id === 'edu') s += 1;
     if (s > score) {
       score = s;
       best = f;

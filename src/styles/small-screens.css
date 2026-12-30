@@ -11,7 +11,7 @@
   #pitch {
     margin-inline: -8px;
     width: calc(100% + 16px);
-    aspect-ratio: 10/12.5;
+    aspect-ratio: 10/15;
   }
   #stops li {
     left: var(--b);

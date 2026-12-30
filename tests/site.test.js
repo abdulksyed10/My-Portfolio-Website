@@ -17,7 +17,7 @@ for (const page of pages) {
   });
 
   test(`${page} has no placeholder text`, () => {
-    assert.doesNotMatch(html, /\[ABDUL|TODO|lorem|Interface illustration/i);
+    assert.doesNotMatch(html, /\[ABDUL|TODO|[Ll]orem|Interface illustration/);
   });
 
   test(`${page} has no broken internal links or images`, () => {

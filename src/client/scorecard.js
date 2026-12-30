@@ -34,14 +34,20 @@ const flip = (el, n) => {
 };
 const esc = (s) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Highlight the start of a word where there is one, as the search does.
+const matchAt = (s, q) => {
+  const text = s.toLowerCase(),
+    word = (' ' + text).indexOf(' ' + q);
+  return word >= 0 || q.length < 2 ? word : text.indexOf(q);
+};
 const mark = (s, q) => {
-  const i = q ? s.toLowerCase().indexOf(q) : -1;
+  const i = q ? matchAt(s, q) : -1;
   return i < 0
     ? esc(s)
     : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
 };
 function hits() {
-  const q = $('q').value.trim().toLowerCase();
+  const q = $('q').value.trim().toLowerCase().replace(/\s+/g, ' ');
   return [search(q, kind), q];
 }
 let state = '';
@@ -50,7 +56,7 @@ function show(play = true) {
   $('rows').innerHTML = r
     .map(
       (s) =>
-        `<tr><th scope="row">${mark(s.name, q)}</th><td>${s.used.map((u) => mark(u, q)).join(', ')}</td><td class="num">${s.used.length}</td></tr>`,
+        `<tr><th scope="row">${mark(s.name, q)}</th><td>${s.used.map((u) => mark(u, q.length > 1 ? q : '')).join(', ') || 'Not in a project here'}</td><td class="num">${s.runs || 'DNB'}</td></tr>`,
     )
     .join('');
   $('rows').closest('table').hidden = !r.length;

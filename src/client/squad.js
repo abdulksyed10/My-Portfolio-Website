@@ -1,43 +1,43 @@
-import { projects as P } from '../data/portfolio.js';
+import { projects as P, slots } from '../data/portfolio.js';
 const $ = (i) => document.getElementById(i),
   still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const byId = (id) => P.find((p) => p.id === id);
+// ids in slot order on the pitch, then the substitutes
+const lineup = P.slice(0, slots.length).map((p) => p.id);
+const bench = P.slice(slots.length).map((p) => p.id);
+
+/** Sorts the eleven into labelled columns, two players wide where there are only a few groups. */
+const columns = (names, groupOf) => ({
+  labels: () => names().map((name, i, all) => [name, (i + 0.5) / all.length]),
+  at(p) {
+    const all = names(),
+      col = all.indexOf(groupOf(p)),
+      group = lineup.map(byId).filter((q) => groupOf(q) === groupOf(p)),
+      i = group.indexOf(p),
+      wide = all.length < 4 && group.length > 3 ? 2 : 1,
+      rows = Math.ceil(group.length / wide),
+      row = Math.floor(i / wide),
+      gap = Math.min(0.25, 0.8 / Math.max(1, rows - 1));
+    const side = wide === 2 ? ((i % 2) - 0.5) * (0.56 / all.length) : 0;
+    const drop = wide === 2 ? (i % 2) * gap * 0.5 : (col % 2) * 0.12;
+    return [(col + 0.5) / all.length + side, 0.11 + row * gap + drop];
+  },
+});
+const present = (groupOf) => () => [...new Set(lineup.map((id) => groupOf(byId(id))))].sort();
+const year = (p) => String(p.y);
+const crew = (p) => (p.team ? 'Team' : 'Solo');
 const shapes = {
-  'My formation': (p) => p.f,
-  'By year': (p) => {
-    const ys = [2023, 2024, 2025, 2026],
-      g = P.filter((q) => q.y === p.y),
-      i = g.indexOf(p);
-    return [0.14 + ys.indexOf(p.y) * 0.24, g.length > 1 ? 0.2 + i * 0.2 : 0.32 + ys.indexOf(p.y) * 0.17];
-  },
-  'Solo or team': (p) => {
-    const g = P.filter((q) => q.solo === p.solo),
-      i = g.indexOf(p);
-    return [p.solo ? 0.27 + (i % 2) * 0.12 - 0.06 : 0.73 + (i % 2) * 0.12 - 0.06, 0.2 + i * 0.21];
-  },
-  'Apps or research': (p) => {
-    const g = P.filter((q) => q.kind === p.kind),
-      i = g.indexOf(p);
-    return [p.kind === 'App' ? 0.3 - (i % 2) * 0.12 : 0.7 + (i % 2) * 0.12, 0.2 + i * 0.2];
-  },
-};
-const labels = {
-  'By year': [
-    ['2023', 0.14],
-    ['2024', 0.38],
-    ['2025', 0.62],
-    ['2026', 0.86],
-  ],
-  'Solo or team': [
-    ['Solo', 0.27],
-    ['Team', 0.73],
-  ],
-  'Apps or research': [
-    ['Apps', 0.26],
-    ['Research', 0.74],
-  ],
+  'My formation': { labels: () => [], at: (p) => slots[lineup.indexOf(p.id)].slice(1) },
+  'By year': columns(present(year), year),
+  'Solo or team': columns(present(crew), crew),
+  'By field': columns(
+    present((p) => p.field),
+    (p) => p.field,
+  ),
 };
 let shape = 'My formation',
   on = P[0],
+  starter = P[0], // the last player picked on the pitch, who makes way for a substitute
   ball = { x: 0.5, y: 0.5 };
 // one projection for the grass, the lines and the players
 const pr = (x, y) => {
@@ -101,25 +101,35 @@ $('grass').innerHTML =
     [0.62, 0.945],
     [0.62, 1],
   ])}</g>`;
-const shirt = (p) =>
-  `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 5 4 14l6 17 8-3v31h28V28l8 3 6-17L42 5c-3 6-17 6-20 0Z" fill="${p.id === 'fg' ? '#ffd23f' : '#fff'}"/><path d="M42 5c-2 4-6 5-10 5v49h14V28l8 3 6-17Z" fill="${p.id === 'fg' ? '#e0ae12' : '#d5e6dc'}"/><text x="32" y="45" text-anchor="middle" font-size="27" font-family="Barlow Condensed" font-weight="700" fill="#0d3b1f">${p.n}</text></svg>`;
-$('squad').innerHTML = P.map(
-  (p) =>
-    `<li id="pl-${p.id}"><button aria-pressed="false" data-id="${p.id}">${shirt(p)}<span>${p.name}</span></button></li>`,
-).join('');
+const shirt = (p, main, shade) =>
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 5 4 14l6 17 8-3v31h28V28l8 3 6-17L42 5c-3 6-17 6-20 0Z" fill="${main}"/><path d="M42 5c-2 4-6 5-10 5v49h14V28l8 3 6-17Z" fill="${shade}"/><text x="32" y="45" text-anchor="middle" font-size="27" font-family="Barlow Condensed" font-weight="700" fill="#0d3b1f">${p.n}</text></svg>`;
+const player = (id, main, shade) => {
+  const p = byId(id);
+  return `<button type="button" aria-pressed="${p === on}" data-id="${id}">${shirt(p, main, shade)}<span>${p.name}</span></button>`;
+};
+function render() {
+  $('squad').innerHTML = lineup
+    .map((id, i) => {
+      const keeper = i === slots.length - 1;
+      return `<li data-id="${id}">${player(id, keeper ? '#ffd23f' : '#fff', keeper ? '#e0ae12' : '#d5e6dc')}</li>`;
+    })
+    .join('');
+  $('bench').innerHTML = bench.map((id) => `<li>${player(id, '#ffb49f', '#f0937a')}</li>`).join('');
+  place();
+}
 function place() {
-  for (const p of P) {
-    const [x, y, k] = pr(...shapes[shape](p)),
-      l = $('pl-' + p.id);
-    l.style.cssText = `left:${x}%;top:${y}%;--k:${k};z-index:${y | 0}`;
+  for (const li of $('squad').children) {
+    const [x, y, k] = pr(...shapes[shape].at(byId(li.dataset.id)));
+    li.style.cssText = `left:${x}%;top:${y}%;--k:${k};z-index:${y | 0}`;
   }
-  $('zones').innerHTML = (labels[shape] || [])
-    .map(([t, x]) => `<b style="left:${pr(x, 0.02)[0]}%">${t}</b>`)
+  $('zones').innerHTML = shapes[shape]
+    .labels()
+    .map(([name, x]) => `<b style="left:${pr(x, 0.02)[0]}%">${name}</b>`)
     .join('');
 }
 let raf;
 function pass(p) {
-  const [tx, ty] = shapes[shape](p),
+  const [tx, ty] = shapes[shape].at(p),
     fx = ball.x,
     fy = ball.y,
     t0 = performance.now(),
@@ -138,31 +148,56 @@ function pass(p) {
     if (t < 1) raf = requestAnimationFrame(f);
   })(t0);
 }
+const link = (p) => {
+  if (!p.url) return '';
+  const text =
+    p.url[0] === '#'
+      ? 'Play the thesis'
+      : p.url.includes('github.com')
+        ? 'See the code'
+        : 'Open the live site';
+  return `<a href="${p.url}">${text}</a>`;
+};
 function pick(p, go = true) {
   on = p;
-  for (const b of $('squad').querySelectorAll('button')) b.ariaPressed = String(b.dataset.id === p.id);
-  if (go) pass(p);
-  const s = document.getElementById('shot-' + p.id);
+  const slot = lineup.indexOf(p.id),
+    playing = slot >= 0;
+  if (playing) starter = p;
+  for (const b of document.querySelectorAll('#squad button, #bench button'))
+    b.ariaPressed = String(b.dataset.id === p.id);
+  if (go && playing) pass(p);
   $('card').innerHTML =
-    `<div><p class="posn">${p.pos}, number ${p.n}</p><h3>${p.name}</h3><p>${p.line}</p><p class="tech">${p.tech.slice(0, 6).join(', ')}</p>${p.url ? `<a href="${p.url}">${p.url[0] === '#' ? 'Play the thesis' : 'Open the live site'}</a>` : ''}</div>`;
-  if (s) {
-    const c = s.content.cloneNode(true);
-    $('card').append(c);
-  }
+    `<div><p class="posn">${playing ? slots[slot][0] : 'On the bench'}, number ${p.n}</p><h3>${p.name}</h3><p>${p.line}</p><p class="tech">${p.tech.slice(0, 7).join(', ')}</p><div class="acts">${link(p)}${playing ? '' : `<button type="button" id="sub">Bring on for ${starter.name}</button>`}</div></div>`;
+  const shot = $('shot-' + p.id);
+  if (shot) $('card').append(shot.content.cloneNode(true));
 }
-$('squad').onclick = (e) => {
+const choose = (e) => {
   const b = e.target.closest('button');
-  if (b) pick(P.find((p) => p.id === b.dataset.id));
+  if (!b) return;
+  pick(byId(b.dataset.id));
+  // On a phone, or from the bench, the card can be off screen.
+  $('card').scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+};
+$('squad').onclick = choose;
+$('bench').onclick = choose;
+$('card').onclick = (e) => {
+  if (e.target.id !== 'sub') return;
+  const slot = lineup.indexOf(starter.id),
+    seat = bench.indexOf(on.id);
+  [lineup[slot], bench[seat]] = [on.id, starter.id];
+  render();
+  pick(on);
+  $('squad').querySelector(`button[data-id="${on.id}"]`).focus({ preventScroll: true });
 };
 $('shapes').innerHTML = Object.keys(shapes)
-  .map((s) => `<button aria-pressed="${s === shape}">${s}</button>`)
+  .map((s) => `<button type="button" aria-pressed="${s === shape}">${s}</button>`)
   .join('');
 $('shapes').onclick = (e) => {
   if (e.target.tagName !== 'BUTTON') return;
   shape = e.target.textContent;
   for (const b of $('shapes').children) b.ariaPressed = String(b === e.target);
   place();
-  pass(on);
+  pass(starter);
 };
-place();
+render();
 pick(P[0]);
