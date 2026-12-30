@@ -40,5 +40,20 @@ header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--ground);
+
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  min-height: 60px;
+  box-sizing: border-box;
+}
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+html {
+  scroll-padding-top: 74px;
 }
