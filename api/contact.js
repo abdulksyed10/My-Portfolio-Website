@@ -1,48 +1,61 @@
+const LIMITS = { name: 100, email: 200, message: 5000 };
+
+/** Emails a contact form message to TO_EMAIL through Resend. Needs RESEND_API_KEY and TO_EMAIL. */
 export default async function handler(req, res) {
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
 
+  let body;
   try {
-    const { name, email, message } = req.body || {};
+    body = req.body; // Vercel parses JSON here, and throws if it is malformed.
+  } catch {
+    return res.status(400).json({ error: 'Invalid JSON' });
+  }
+  if (!body || typeof body !== 'object') return res.status(400).json({ error: 'Missing fields' });
 
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: "Missing fields" });
-    }
+  // People never see this field, so only bots fill it in.
+  if (body.website) return res.status(200).json({ ok: true });
 
-    // Basic anti-abuse validation
-    if (message.length > 5000) {
-      return res.status(400).json({ error: "Message too long" });
-    }
+  const fields = {};
+  for (const [field, limit] of Object.entries(LIMITS)) {
+    const value = typeof body[field] === 'string' ? body[field].trim() : '';
+    if (!value) return res.status(400).json({ error: `Missing ${field}` });
+    if (value.length > limit) return res.status(400).json({ error: `${field} is too long` });
+    fields[field] = value;
+  }
+  if (!/^[^\s@<>,]+@[^\s@<>,]+\.[^\s@<>,]+$/.test(fields.email)) {
+    return res.status(400).json({ error: 'Invalid email' });
+  }
 
-    // OPTION A: Resend (recommended)
-    const RESEND_API_KEY = process.env.RESEND_API_KEY;
-    const TO_EMAIL = process.env.TO_EMAIL;
+  const { RESEND_API_KEY, TO_EMAIL } = process.env;
+  if (!RESEND_API_KEY || !TO_EMAIL) {
+    console.error('Contact form: RESEND_API_KEY or TO_EMAIL is not set');
+    return res.status(500).json({ error: 'Server not configured' });
+  }
 
-    if (!RESEND_API_KEY || !TO_EMAIL) {
-      return res.status(500).json({ error: "Server not configured" });
-    }
-
-    const resp = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
+  const name = fields.name.replace(/\s+/g, ' ');
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: "Portfolio Contact <onboarding@resend.dev>",
+        from: 'Portfolio Contact <onboarding@resend.dev>',
         to: [TO_EMAIL],
-        reply_to: email,
+        reply_to: fields.email,
         subject: `New message from ${name}`,
-        text: `From: ${name} <${email}>\n\n${message}`,
+        text: `From: ${name} <${fields.email}>\n\n${fields.message}`,
       }),
+      signal: AbortSignal.timeout(9000),
     });
-
-    if (!resp.ok) {
-      const errText = await resp.text();
-      return res.status(502).json({ error: "Email provider failed", details: errText });
+    if (!response.ok) {
+      console.error(`Contact form: Resend returned ${response.status}`);
+      return res.status(502).json({ error: 'Email provider failed' });
     }
-
     return res.status(200).json({ ok: true });
-  } catch (e) {
-    return res.status(500).json({ error: "Unexpected server error" });
+  } catch (error) {
+    console.error(`Contact form: ${error.name}`);
+    return res.status(502).json({ error: 'Email provider failed' });
   }
 }

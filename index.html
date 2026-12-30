@@ -2,20 +2,56 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#151619" />
-    <meta name="description" content="Abdul Kalam Syed — software engineer. Full-stack products, AI/ML projects, accessibility research, and production experience." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17102b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <meta property="og:title" content="Abdul Kalam Syed — Software Engineer" />
-    <meta property="og:description" content="Explore Abdul's software engineering projects, experience, and technical stack." />
-    <meta property="og:type" content="website" />
-    <title>Abdul Kalam Syed — Software Engineer</title>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/src/fonts/barlow-condensed-latin-700-italic.woff2"
+    />
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <noscript>
+      <style>
+        .board,
+        .match,
+        .dugout,
+        .chips,
+        #find .top,
+        #called,
+        .walk,
+        .post,
+        .play,
+        #form,
+        #rbtn,
+        .pad .go {
+          display: none !important;
+        }
+        .hike,
+        .hike .txt {
+          position: static !important;
+          height: auto !important;
+          min-height: 0 !important;
+          width: auto !important;
+        }
+        #hike {
+          display: none;
+        }
+        .hike {
+          padding: 64px clamp(16px, 4vw, 48px);
+          color: #fff !important;
+        }
+        .wrap {
+          height: auto !important;
+        }
+      </style>
+    </noscript>
+    <!--page-head-->
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <!--page-body-->
+    <script type="module" src="/src/client.js"></script>
   </body>
 </html>

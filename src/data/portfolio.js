@@ -1,310 +1,425 @@
-export const profile = {
-  name: "Abdul Kalam Syed", shortName: "Abdul", role: "Software Engineer",
-  email: "abdulksyed10@gmail.com", phone: "+1 (951) 407-7430", phoneHref: "tel:+19514077430",
-  location: "Ontario, California", github: "https://github.com/abdulksyed10",
-  linkedin: "https://www.linkedin.com/in/abdul-kalam-syed/",
-  resume: "/Abdul-Kalam-Syed-SWE-Resume.pdf",
-  introduction: "I build full-stack applications, backend systems, and AI-assisted tools. Currently pursuing an M.S. in Software Engineering at UC Irvine, with experience across freelance engineering, independent products, and enterprise healthcare IT.",
+const G = 'https://github.com/';
+
+/**
+ * The first eleven start on the pitch, in the order of `slots`. The rest start on the bench.
+ * team: 0 for solo work, 1 for a team. field: Apps, AI and data, or Accessibility.
+ */
+export const projects = [
+  {
+    id: 'p1',
+    n: 9,
+    name: 'P1 Predictions',
+    team: 0,
+    field: 'Apps',
+    y: 2026,
+    line: 'A Formula 1 predictions game more than 100 fans have used. Picks close before first practice, then a scoring job settles it.',
+    tech: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'Supabase',
+      'PostgreSQL',
+      'SQL',
+      'Tailwind CSS',
+      'Vercel',
+    ],
+    url: 'https://www.p1withmattandtommyfanpredictions.com',
+    shot: [
+      'p1-how-it-works',
+      'P1 Predictions explains its rules: pick, submit before first practice, score points.',
+    ],
+  },
+  {
+    id: 'sc',
+    n: 7,
+    name: 'ShareCollectibles',
+    team: 0,
+    field: 'Apps',
+    y: 2026,
+    line: 'A private catalog for the things people collect, built for web, iOS and Android. Nothing is public until its owner says so.',
+    tech: [
+      'React Native',
+      'Expo',
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'Supabase',
+      'PostgreSQL',
+      'SQL',
+      'Cloudflare R2',
+      'Playwright',
+      'GitHub Actions',
+      'Vercel',
+    ],
+    url: 'https://sharecollectibles.com',
+    shot: [
+      'sharecollectibles-collection',
+      'A ShareCollectibles collection using demo data, with each entry marked private or public.',
+    ],
+  },
+  {
+    id: 'pf',
+    n: 11,
+    name: 'PaintFlow',
+    team: 0,
+    field: 'Apps',
+    y: 2026,
+    line: 'A storefront and back office for a paint shop: products, stock, invoices and quotes. Still in development.',
+    tech: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'GSAP', 'Vercel'],
+    url: 'https://paint-flow-flax.vercel.app',
+    shot: [
+      'paintflow-dashboard',
+      'The PaintFlow back office using demo data, with stock counts, sales and recent invoices.',
+    ],
+  },
+  {
+    id: 'fl',
+    n: 10,
+    name: 'Faultline',
+    team: 0,
+    field: 'AI and data',
+    y: 2026,
+    line: 'Break a simulated online store and trace the fault. A small neural network, written from scratch in NumPy, points to the likely origin.',
+    tech: ['Python', 'NumPy', 'FastAPI', 'React', 'TypeScript', 'SQLite'],
+    url: G + 'abdulksyed10/Faultline',
+    shot: [
+      'faultline-investigation',
+      'Faultline investigates a simulated outage and names Postgres as the likely origin.',
+    ],
+  },
+  {
+    id: 'tl',
+    n: 6,
+    name: 'TenderLens',
+    team: 1,
+    field: 'AI and data',
+    y: 2026,
+    line: 'AI agents that help a supplier decide whether to bid on a tender. Two of us built it for a Kaggle capstone and the Kanz AI Hackathon, where it earned a Gold rating. I worked mostly on the workspace, file uploads and Arabic support.',
+    tech: [
+      'Python',
+      'FastAPI',
+      'Google ADK',
+      'Gemini',
+      'MCP',
+      'RAG',
+      'A2A',
+      'Vertex AI',
+      'JavaScript',
+      'Playwright',
+      'pytest',
+      'Docker',
+      'Google Cloud',
+    ],
+    url: G + 'abdulksyed10/tenderlens-agentic-ai',
+    shot: [
+      'tenderlens-analysis',
+      'TenderLens recommends a conditional bid for its example files, scored 78 out of 100.',
+    ],
+  },
+  {
+    id: 'pw',
+    n: 8,
+    name: 'PennyWise',
+    team: 1,
+    field: 'Apps',
+    y: 2023,
+    line: 'A team expense tracker. I led the backend: a Flask API, bank connections through Plaid, and hosting on AWS.',
+    tech: [
+      'Python',
+      'Flask',
+      'SQLAlchemy',
+      'React Native',
+      'Expo',
+      'JavaScript',
+      'Plaid',
+      'AWS',
+      'MySQL',
+      'Docker',
+      'SQL',
+    ],
+    url: G + 'CS4800-expense-tracker/Project',
+  },
+  {
+    id: 'dr',
+    n: 4,
+    name: 'Drone detection',
+    team: 1,
+    field: 'AI and data',
+    y: 2024,
+    line: "I led shape detection for Cal Poly Pomona's student drone team, training YOLOv5 on images taken at 90 feet.",
+    tech: ['Python', 'PyTorch', 'YOLOv5', 'OpenCV', 'Pandas', 'NumPy', 'Docker', 'Jira'],
+    url: G + 'MarcCruzs/ODLC_Machine_Inferencing_System',
+  },
+  {
+    id: 'th',
+    n: 5,
+    name: 'Thesis',
+    team: 0,
+    field: 'Accessibility',
+    y: 2026,
+    line: 'Are AI-built websites accessible? I tested 150 public sites. AI builders had about nine times the violation rate of Wix and Squarespace.',
+    tech: ['WCAG auditing', 'IBM Equal Access', 'WAVE'],
+    url: '#thesis',
+  },
+  {
+    id: 'dt',
+    n: 2,
+    name: 'Drive-thru',
+    team: 1,
+    field: 'Apps',
+    y: 2022,
+    line: 'A desktop ordering system for a drive-thru, with screens for the cashier, cook and manager. I built the menu and checkout screens in a team of five.',
+    tech: ['Python', 'PyQt', 'MySQL', 'SQL', 'Azure', 'Pandas'],
+    url: G + 'CS-3560-02-5/Los-Pollos-Hermanos-Drive-Thru-System',
+  },
+  {
+    id: 'fs',
+    n: 3,
+    name: 'Faculty search',
+    team: 1,
+    field: 'AI and data',
+    y: 2024,
+    line: "A search engine for Cal Poly Pomona's civil engineering faculty. It crawls their pages and ranks matches with TF-IDF. I built the interface.",
+    tech: ['Python', 'PyQt', 'MongoDB', 'scikit-learn', 'Pandas'],
+    url: G + 'Jman316b/CS4250.01-Group-Project',
+  },
+  {
+    id: 'fg',
+    n: 1,
+    name: 'Figma checker',
+    team: 1,
+    field: 'Accessibility',
+    y: 2025,
+    line: 'A Figma plugin that stops accessibility problems at the design stage, before any code is written.',
+    tech: ['JavaScript', 'Figma API', 'HTML and CSS', 'WCAG auditing'],
+    url: G + 'abdulksyed10/Figma-plugin-tool',
+  },
+  {
+    id: 'nb',
+    n: 12,
+    name: 'NBA champion',
+    team: 1,
+    field: 'AI and data',
+    y: 2024,
+    line: 'Which team wins the title? We compared five kinds of model on NBA team stats from 1996-97 to 2023-24.',
+    tech: ['Python', 'scikit-learn', 'Pandas', 'NumPy', 'Matplotlib'],
+    url: G + 'abdulksyed10/CS2410FinalProject',
+  },
+  {
+    id: 'tx',
+    n: 13,
+    name: 'Toxic comments',
+    team: 1,
+    field: 'AI and data',
+    y: 2025,
+    line: 'A two-person UC Irvine project that sorts online comments into six kinds of toxicity, from Naive Bayes through to BERT and RoBERTa.',
+    tech: ['Python', 'PyTorch', 'Hugging Face', 'scikit-learn', 'Pandas', 'NumPy', 'Matplotlib'],
+    url: G + 'abdulksyed10/CS273A-FinalProject',
+  },
+  {
+    id: 'st',
+    n: 14,
+    name: 'Stock predictor',
+    team: 1,
+    field: 'AI and data',
+    y: 2023,
+    line: 'A web app that predicts share prices with an LSTM network, hosted on AWS. The team began in Django and moved to Flask.',
+    tech: [
+      'Python',
+      'Django',
+      'Flask',
+      'Keras',
+      'scikit-learn',
+      'React',
+      'JavaScript',
+      'SQLAlchemy',
+      'MySQL',
+      'SQL',
+      'AWS',
+    ],
+    url: G + 'joshjenkinsdev/CS4650-AWS-Project',
+  },
+  {
+    id: 'im',
+    n: 15,
+    name: 'Image classifier',
+    team: 0,
+    field: 'AI and data',
+    y: 2023,
+    line: 'A desktop app that names what is in a photo, from planes to frogs, using a neural network trained on CIFAR-10.',
+    tech: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'PyQt', 'NumPy', 'Matplotlib'],
+    url: G + 'abdulksyed10/CS4200FinalProject',
+  },
+  {
+    id: 'cp',
+    n: 16,
+    name: 'Campus carpool',
+    team: 1,
+    field: 'Apps',
+    y: 2024,
+    line: 'A ride-sharing app for Cal Poly Pomona students, built over a BroncoHacks weekend. I built the sign-up pages.',
+    tech: ['React', 'TypeScript', 'JavaScript', 'Node.js', 'GraphQL', 'MySQL', 'SQL', 'Tailwind CSS'],
+    url: G + 'abdulksyed10/CalPolyCarPool',
+  },
+  {
+    id: 'jf',
+    n: 17,
+    name: 'JavaFX redesign',
+    team: 1,
+    field: 'Apps',
+    y: 2023,
+    line: 'A class project that turned a famously plain investor website into a JavaFX desktop app. I built the About, Investors and Subsidiaries pages.',
+    tech: ['Java', 'JavaFX'],
+    url: G + 'CS2450-Frontend-Redesign/Berkshire-Hathaway-Frontend-Redesign',
+  },
+  {
+    id: 'td',
+    n: 18,
+    name: 'Simple Todo',
+    team: 0,
+    field: 'Apps',
+    y: 2021,
+    line: 'A small Android to-do app, written in Java. It adds and removes tasks and remembers them after a restart.',
+    tech: ['Java', 'Android'],
+    url: G + 'abdulksyed10/SimpleTodo',
+  },
+];
+
+/** Where the eleven stand: position name, then x and y on the pitch, with the goal we attack at the top. */
+export const slots = [
+  ['Striker', 0.5, 0.1],
+  ['Left wing', 0.17, 0.21],
+  ['Right wing', 0.83, 0.21],
+  ['Attacking midfield', 0.34, 0.37],
+  ['Attacking midfield', 0.66, 0.37],
+  ['Left midfield', 0.13, 0.53],
+  ['Right midfield', 0.87, 0.53],
+  ['Holding midfield', 0.5, 0.58],
+  ['Left back', 0.22, 0.75],
+  ['Right back', 0.78, 0.75],
+  ['Goalkeeper', 0.5, 0.92],
+];
+
+const thisSite = {
+  name: 'This site',
+  tech: ['JavaScript', 'React', 'Three.js', 'HTML and CSS', 'WCAG auditing', 'Vercel'],
 };
-
-export const education = [
-    {
-      school: "UC Irvine",
-      program: "M.S. in Software Engineering (MSSE)",
-      dates: "Sep 2024 – Dec 2026 (Expected)",
-      gpa: "GPA: 3.84"
-    },
-    {
-      school: "Cal Poly Pomona",
-      program: "B.S. in Computer Science (CS)",
-      minor: "Minor in Data Science",
-      dates: "Aug 2020 – May 2024",
-      gpa: "GPA: 3.82"
-    },
-  ];
-
-export const experience = [
-    {
-      company: "Collectibles",
-      role: "Full-Stack Developer · Independent Project",
-      dates: "Sep 2026 – Present",
-    },
-    {
-      company: "PaintFlow",
-      role: "Software Engineer · Freelance",
-      dates: "Jul 2026 – Present",
-    },
-    {
-      company: "F1 Fan Engagement Platform",
-      role: "Software Engineer · Independent Project",
-      periods: [
-        {
-          label: "Moderation",
-          dates: "Mar 2026  – Present",
-        },
-        {
-          label: "Development",
-          dates: "Jan 2026 – Mar 2026",
-        },
-      ],
-    },
-    {
-      company: "Prime Healthcare",
-      role: "IT Support Specialist I",
-      periods: [
-        {
-          label: "Full-time",
-          dates: "Sep 2024 – Present",
-        },
-        {
-          label: "Part-time",
-          dates: "Jun 2023 – Sep 2024",
-        },
-      ],
-    },
-    {
-      company: "M&M Construction",
-      role: "Project Assistant",
-      dates: "Mar 2022 – Jun 2023",
-    },
-  ];
-
-export const skills = [
-  // Advanced
-  { name: "Python", tier: "advanced", category: "languages" },
-  { name: "Java", tier: "advanced", category: "languages" },
-  { name: "JavaScript", tier: "advanced", category: "languages" },
-  { name: "React", tier: "advanced", category: "frameworks" },
-
-  { name: "HTML5", tier: "advanced", category: "frontend" },
-  { name: "CSS3", tier: "advanced", category: "frontend" },
-  { name: "Tailwind CSS", tier: "advanced", category: "frontend" },
-
-  { name: "Flask", tier: "advanced", category: "frameworks" },
-  { name: "PyQt", tier: "advanced", category: "frameworks" },
-
-  { name: "PostgreSQL", tier: "advanced", category: "databases" },
-  { name: "MongoDB", tier: "advanced", category: "databases" },
-  { name: "MySQL", tier: "advanced", category: "databases" },
-
-  { name: "TensorFlow", tier: "intermediate", category: "ml" },
-  { name: "PyTorch", tier: "intermediate", category: "ml" },
-
-  { name: "Git", tier: "advanced", category: "tools" },
-  { name: "GitHub", tier: "advanced", category: "tools" },
-  { name: "Jira", tier: "advanced", category: "tools" },
-
-  // Intermediate
-  { name: "TypeScript", tier: "intermediate", category: "languages" },
-  { name: "C", tier: "familiar", category: "languages" },
-  { name: "C++", tier: "familiar", category: "languages" },
-  { name: "Kotlin", tier: "intermediate", category: "languages" },
-
-  { name: "Next.js", tier: "advanced", category: "frameworks" },
-  { name: "React Native", tier: "intermediate", category: "frameworks" },
-  { name: "JavaFX", tier: "intermediate", category: "frameworks" },
-  { name: ".NET", tier: "familiar", category: "frameworks" },
-  { name: "Django", tier: "intermediate", category: "frameworks" },
-  { name: "Angular", tier: "familiar", category: "frameworks" },
-  { name: "Three.js", tier: "familiar", category: "frontend" },
-
-  { name: "Microsoft SQL Server", tier: "intermediate", category: "databases" },
-  { name: "Amazon DynamoDB", tier: "familiar", category: "databases" },
-
-  { name: "AWS", tier: "intermediate", category: "cloud" },
-  { name: "Azure", tier: "familiar", category: "cloud" },
-  { name: "Vercel", tier: "intermediate", category: "cloud" },
-  { name: "GitHub Pages", tier: "familiar", category: "cloud" },
-
-  { name: "Keras", tier: "familiar", category: "ml" },
-  { name: "OpenCV", tier: "intermediate", category: "ml" },
-  { name: "scikit-learn", tier: "intermediate", category: "ml" },
-  { name: "NumPy", tier: "intermediate", category: "ml" },
-  { name: "Pandas", tier: "intermediate", category: "ml" },
-  { name: "Matplotlib", tier: "intermediate", category: "ml" },
-
-  { name: "Insomnia", tier: "intermediate", category: "tools" },
-  { name: "Anaconda", tier: "familiar", category: "tools" },
-
-  // Familiar
-  // (You didn’t provide additional “familiar” items beyond the main list—keeping these here.)
-  { name: "Docker", tier: "familiar", category: "cloud" },
-  { name: "Canva", tier: "familiar", category: "tools" },
-  { name: "Figma", tier: "familiar", category: "tools" },
-
-  { name: "Communication", tier: null, category: "soft" },
-  { name: "Stakeholder Management", tier: null, category: "soft" },
-  { name: "Cross-Functional Collaboration", tier: null, category: "soft" },
-  { name: "Incident Triage & Troubleshooting", tier: null, category: "soft" },
-  { name: "Customer Support & Empathy", tier: null, category: "soft" },
-  { name: "Documentation & Knowledge Sharing", tier: null, category: "soft" },
-  { name: "Problem Decomposition", tier: null, category: "soft" },
-  { name: "Ownership & Reliability", tier: null, category: "soft" },
-  { name: "Time Management", tier: null, category: "soft" },
-  { name: "Agile / Scrum Collaboration", tier: null, category: "soft" },
-];
-
-const upcoming = [
-  {
-    id: "ai-restaurant-website-builder",
-    title: "AI Restaurant Website Builder",
-    description:
-      "AI-powered tool that generates production-ready restaurant websites from minimal input, including menus, structured sections, SEO-friendly markup, and accessibility-first defaults with clean, editable code.",
-    tags: ["Next.js", "AI", "SEO", "Accessibility"],
-    category: "fullstack",
-    demoUrl: "#",
-    githubUrl: "#",
-  },
-  {
-    id: "paintflow",
-    title: "PaintFlow",
-    description:
-      "Full-stack ERP-style platform for a paint shop, designed to manage products, inventory, billing, customer and vendor records, reports, and PDF-ready invoices through a modern dashboard workflow.",
-    tags: ["Next.js", "TypeScript", "Supabase", "ERP"],
-    category: "fullstack",
-    demoUrl: "https://paint-flow-flax.vercel.app/",
-    githubUrl: "https://github.com/abdulksyed10/PaintFlow",
-  },
-  {
-    id: "thesis-website-builders-accessibility",
-    title: "Thesis: Accessibility Evaluation of Website Builders",
-    description:
-      "Graduate research evaluating real-world websites built with modern site builders, comparing accessibility outcomes through systematic WCAG-based audits and cross-platform analysis.",
-    tags: ["WCAG", "Accessibility", "Research", "Auditing"],
-    category: "accessibility",
-    demoUrl: "#",
-    githubUrl: "#",
-  },
-];
-
-const existing = [
-  {
-    id: "share-collectibles",
-    title: "ShareCollectibles.com",
-    description:
-      "Cross-platform collectibles platform for organizing and selectively sharing personal collections, featuring secure media storage, public discovery, moderation workflows, and row-level access controls.",
-    tags: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Cloudflare R2"],
-    category: "fullstack",
-    featured: true,
-    demoUrl: "https://sharecollectibles.com/",
-    githubUrl: "https://github.com/abdulksyed10/Collectibles",
-  },
-  {
-    id: "p1-predictions",
-    title: "P1 Predictions Play-Along",
-    description:
-      "Formula 1 predictions platform featuring automated scoring, live leaderboards, and a normalized Supabase data model supporting seasons, races, and repeatable scoring logic.",
-    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
-    category: "fullstack",
-    featured: true,
-    demoUrl: "https://www.p1withmattandtommyfanpredictions.com/",
-    githubUrl: "https://github.com/abdulksyed10/P1withMattTommy-PredictionsPlayAlong",
-  },
-  {
-    id: "figma-plugin-tool",
-    title: "Figma Accessibility Checker (Rules + AI)",
-    description:
-      "Figma plugin that detects common WCAG accessibility issues—color contrast, small text, tap targets, and missing alt text—with rule-based flags and optional AI-generated fix suggestions.",
-    tags: ["JavaScript", "Figma API", "WCAG", "Accessibility"],
-    category: "accessibility",
-    demoUrl: "#",
-    githubUrl: "https://github.com/abdulksyed10/Figma-plugin-tool",
-  },
-  {
-    id: "nba-champion-prediction",
-    title: "NBA Champion Prediction (Data Science + ML)",
-    description:
-      "End-to-end machine learning project that analyzes historical NBA team statistics to predict championship outcomes. Includes feature engineering (net rating, win %, efficiency metrics), model comparison (Logistic Regression, Random Forest), and evaluation using cross-validation and feature importance analysis.",
-    tags: ["Python", "Pandas", "Scikit-learn", "Machine Learning", "Data Science"],
-    category: "ml",
-    demoUrl: "#",
-    githubUrl: "https://github.com/abdulksyed10/CS2410FinalProject",
-  },
-  {
-    id: "cs4800-expense-tracker",
-    title: "Expense Tracker (Full App)",
-    description:
-      "Full-stack expense tracking application with end-to-end CRUD workflows, a multi-screen UI, and containerized development for consistent local setup.",
-    tags: ["React Native", "Python", "Docker"],
-    category: "fullstack",
-    featured: true,
-    demoUrl: "https://pennywise.money/",
-    githubUrl: "https://github.com/CS4800-expense-tracker/Project",
-  },
-  {
-    id: "odlc",
-    title: "ODLC Machine Inferencing System",
-    description:
-      "Computer vision system for object recognition and obstacle detection, structured to support collaboration, reuse, and rapid experimentation across project iterations.",
-    tags: ["Python", "Computer Vision"],
-    category: "ml",
-    demoUrl: "#",
-    githubUrl: "https://github.com/MarcCruzs/ODLC_Machine_Inferencing_System",
-  },
-  {
-    id: "stock-ai-aws",
-    title: "Stock Trading AI (AWS Hosted)",
-    description:
-      "Team project deploying a stock-trading AI workflow on AWS, with emphasis on cloud hosting, integration, and an end-to-end project pipeline.",
-    tags: ["JavaScript", "AWS"],
-    category: "ml",
-    demoUrl: "#",
-    githubUrl: "https://github.com/DaJoesh/CS4650-AWS-Project",
-  },
-  {
-    id: "compsci273a",
-    title: "CompSci273A",
-    description:
-      "Machine learning coursework repository containing experiments and notebooks covering model training, evaluation, and comparative analysis.",
-    tags: ["Python", "Jupyter", "Machine Learning"],
-    category: "ml",
-    demoUrl: "#",
-    githubUrl: "https://github.com/abdulksyed10/CompSci273A",
-  },
-  {
-    id: "berkshire-javafx",
-    title: "Berkshire Hathaway Frontend Redesign (JavaFX)",
-    description:
-      "Team project that reimagines a legacy website as a JavaFX desktop application, focusing on layout structure, navigation flow, and UI modernization.",
-    tags: ["Java", "JavaFX"],
-    category: "coursework",
-    demoUrl: "#",
-    githubUrl:
-      "https://github.com/CS2450-Frontend-Redesign/Berkshire-Hathaway-Frontend-Redesign",
-  },
-  {
-    id: "drive-thru",
-    title: "Los Pollos Hermanos Drive Thru System",
-    description:
-      "System design project modeling a drive-thru ordering workflow, emphasizing order state transitions, correctness, and end-to-end logic.",
-    tags: ["Python"],
-    category: "fullstack",
-    featured: true,
-    demoUrl: "#",
-    githubUrl:
-      "https://github.com/CS-3560-02-5/Los-Pollos-Hermanos-Drive-Thru-System",
-  },
-];
-
-const artwork = {
-  "share-collectibles": { art: "collectibles", shortTitle: "ShareCollectibles", accent: "violet", discipline: "Cross-platform product", summary: "A place for collections to become connections.", details: ["Organize and selectively share personal collections.", "Secure media storage with row-level access controls.", "Public discovery and moderation workflows." ] },
-  "p1-predictions": { art: "p1", shortTitle: "P1 Predictions", accent: "orange", discipline: "Fan engagement platform", summary: "Race predictions. Automated scoring. A shared leaderboard.", details: ["A normalized data model for seasons, races, and predictions.", "Repeatable automated scoring logic.", "Live leaderboards for the fan community." ] },
-  "paintflow": { art: "paintflow", shortTitle: "PaintFlow", accent: "mint", discipline: "Freelance engineering", summary: "The moving parts of a paint shop, brought together.", details: ["Products, inventory, billing, and customer/vendor records.", "Reporting and PDF-ready invoice workflows.", "A modern dashboard backed by Supabase." ] },
-  "figma-plugin-tool": { art: "accessibility", shortTitle: "Figma Accessibility Checker", accent: "blue", discipline: "Design tooling", summary: "Catch accessibility issues while the design is still a design.", details: ["Checks contrast, small text, tap targets, and missing alt text.", "Rule-based flags for common WCAG issues.", "Optional AI-generated suggestions for fixes." ] },
+const kinds = {
+  Languages: ['Python', 'Java', 'SQL', 'TypeScript', 'JavaScript', 'HTML and CSS', 'Kotlin', 'C', 'C++'],
+  Frameworks: [
+    'Flask',
+    'Django',
+    'FastAPI',
+    'React',
+    'Next.js',
+    'Node.js',
+    'React Native',
+    'Expo',
+    'Android',
+    'JavaFX',
+    'PyQt',
+    'Tailwind CSS',
+    'GSAP',
+    'Three.js',
+    'SQLAlchemy',
+    'GraphQL',
+    'Angular',
+    '.NET',
+  ],
+  'Data and cloud': [
+    'PostgreSQL',
+    'MySQL',
+    'MongoDB',
+    'SQLite',
+    'Microsoft SQL Server',
+    'Amazon DynamoDB',
+    'Supabase',
+    'AWS',
+    'Azure',
+    'Google Cloud',
+    'Vertex AI',
+    'Vercel',
+    'Docker',
+    'Cloudflare R2',
+    'Plaid',
+  ],
+  'AI and data science': [
+    'PyTorch',
+    'TensorFlow',
+    'Keras',
+    'scikit-learn',
+    'YOLOv5',
+    'OpenCV',
+    'Hugging Face',
+    'Gemini',
+    'Google ADK',
+    'MCP',
+    'RAG',
+    'A2A',
+    'Pandas',
+    'NumPy',
+    'Matplotlib',
+  ],
+  'Testing and tools': [
+    'WCAG auditing',
+    'IBM Equal Access',
+    'WAVE',
+    'Playwright',
+    'pytest',
+    'GitHub Actions',
+    'Git',
+    'Figma API',
+    'Jira',
+    'Insomnia',
+  ],
 };
-export const projects = [...upcoming.map(project => ({ ...project, status: "In development" })), ...existing.map(project => ({ ...project, status: "Project" }))].map(project => ({
-  ...project, demoUrl: project.demoUrl === "#" ? null : project.demoUrl,
-  githubUrl: project.githubUrl === "#" ? null : project.githubUrl,
-  ...(artwork[project.id] || {}),
-}));
-export const featuredProjects = ["share-collectibles", "p1-predictions", "paintflow", "figma-plugin-tool"].map(id => projects.find(project => project.id === id));
-export const projectCategories = [
-  { value: "all", label: "All work" }, { value: "fullstack", label: "Full stack" },
-  { value: "ml", label: "AI / ML" }, { value: "accessibility", label: "Accessibility" },
-  { value: "coursework", label: "Coursework" }, { value: "upcoming", label: "In development" },
-];
-export const skillCategories = [
-  ["all", "Everything"], ["languages", "Languages"], ["frameworks", "Frameworks"],
-  ["frontend", "Frontend"], ["databases", "Data"], ["cloud", "Cloud"],
-  ["ml", "AI / ML"], ["tools", "Tools"], ["soft", "Collaboration"],
+/** Skills with an empty `used` list come from Abdul's own list, not from a project shown here. */
+export const skills = Object.entries(kinds)
+  .flatMap(([kind, names]) =>
+    names.map((name) => ({
+      name,
+      kind,
+      used:
+        name === 'Git'
+          ? ['Every project']
+          : [...projects, thisSite].filter((p) => p.tech.includes(name)).map((p) => p.name),
+      runs:
+        name === 'Git'
+          ? projects.length + 1
+          : [...projects, thisSite].filter((p) => p.tech.includes(name)).length,
+    })),
+  )
+  .sort((a, b) => b.runs - a.runs || a.name.localeCompare(b.name));
+export const trail = [
+  {
+    t: 0,
+    when: 'August 2020',
+    title: 'Trailhead: Cal Poly Pomona',
+    text: 'Started a B.S. in Computer Science with a minor in Data Science.',
+  },
+  {
+    t: 0.44,
+    when: 'June 2023',
+    title: 'Prime Healthcare, part-time',
+    text: 'Joined IT support while finishing my degree.',
+  },
+  {
+    t: 0.59,
+    when: 'May 2024',
+    title: 'First summit: B.S. in Computer Science',
+    text: 'Graduated summa cum laude with a 3.82 GPA.',
+  },
+  {
+    t: 0.68,
+    when: 'September 2024',
+    title: 'Two climbs at once',
+    text: "Went full-time at Prime Healthcare, supporting staff at more than 50 hospitals, and started a master's at UC Irvine.",
+  },
+  {
+    t: 1,
+    when: 'December 2026',
+    title: 'Second summit: the thesis',
+    text: 'Defended my thesis and earned my M.S. in Software Engineering at UC Irvine, with a 3.84 GPA.',
+  },
 ];

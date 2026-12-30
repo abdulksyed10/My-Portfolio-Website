@@ -1,0 +1,69 @@
+.finish {
+  background: #fff;
+  color: #17102b;
+  --cool: #17102b;
+  overflow: hidden;
+}
+.check {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 56px;
+  background: repeating-conic-gradient(#17102b 0 25%, #fff 0 50%) 0 0/56px 56px;
+}
+.finish .two {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(28px, 6vw, 96px);
+  margin-top: 20px;
+  align-items: start;
+}
+.finish a {
+  font-weight: 600;
+}
+.finish label {
+  display: block;
+  font-weight: 600;
+  margin: 16px 0 6px;
+}
+.finish input,
+.finish textarea {
+  width: 100%;
+  font: 400 18px Barlow;
+  padding: 13px 14px;
+  border: 2px solid #6d6386;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+.er {
+  color: #a5161d;
+  min-height: 1.6em;
+  font-size: 16px;
+}
+.finish .go {
+  margin-top: 8px;
+}
+#sent {
+  margin-top: 14px;
+  min-height: 3.2em;
+}
+#flag {
+  width: min(320px, 70%);
+  margin-top: 36px;
+  display: block;
+  overflow: visible;
+}
+#flag g {
+  transform-origin: 20px 0;
+}
+.wave g {
+  animation: wv 0.5s ease-in-out 5 alternate;
+}
+@keyframes wv {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
