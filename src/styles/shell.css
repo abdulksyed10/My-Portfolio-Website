@@ -13,10 +13,8 @@
 main:focus {
   outline: none;
 }
-.plain-header {
-  position: static;
-}
 .lost {
+  padding-top: 130px;
   min-height: 60svh;
 }
 .lost p {
@@ -35,25 +33,4 @@ main:focus {
   display: grid;
   gap: 14px;
   padding-left: 1.2em;
-}
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 40px;
-  min-height: 60px;
-  box-sizing: border-box;
-}
-header nav {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-html {
-  scroll-padding-top: 74px;
 }

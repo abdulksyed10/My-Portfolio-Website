@@ -12,7 +12,7 @@ export const projects = [
     team: 0,
     field: 'Apps',
     y: 2026,
-    line: 'A Formula 1 predictions game more than 100 fans have used. Picks close before first practice, then a scoring job settles it.',
+    line: 'Fans predict every real Formula 1 race. Predictions close before first practice, and I score them once the race is over. More than 100 fans have taken part.',
     tech: [
       'Next.js',
       'React',
@@ -25,9 +25,11 @@ export const projects = [
       'Vercel',
     ],
     url: 'https://www.p1withmattandtommyfanpredictions.com',
-    shot: [
-      'p1-how-it-works',
-      'P1 Predictions explains its rules: pick, submit before first practice, score points.',
+    shots: [
+      [
+        'p1-how-it-works',
+        'P1 Predictions explains how it works: predict, submit before first practice, score points.',
+      ],
     ],
   },
   {
@@ -53,9 +55,15 @@ export const projects = [
       'Vercel',
     ],
     url: 'https://sharecollectibles.com',
-    shot: [
-      'sharecollectibles-collection',
-      'A ShareCollectibles collection using demo data, with each entry marked private or public.',
+    shots: [
+      [
+        'sharecollectibles-collection',
+        'A ShareCollectibles collection using demo data, with each entry marked private or public.',
+      ],
+      [
+        'sharecollectibles-entry',
+        'One ShareCollectibles entry open, a mountain pin from the demo data, with its photo, collection and notes.',
+      ],
     ],
   },
   {
@@ -68,9 +76,15 @@ export const projects = [
     line: 'A storefront and back office for a paint shop: products, stock, invoices and quotes. Still in development.',
     tech: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'GSAP', 'Vercel'],
     url: 'https://paint-flow-flax.vercel.app',
-    shot: [
-      'paintflow-dashboard',
-      'The PaintFlow back office using demo data, with stock counts, sales and recent invoices.',
+    shots: [
+      [
+        'paintflow-dashboard',
+        'The PaintFlow back office using demo data, with stock counts, sales and recent invoices.',
+      ],
+      [
+        'paintflow-products',
+        'The PaintFlow storefront using demo data: paint products with price, size and stock.',
+      ],
     ],
   },
   {
@@ -83,9 +97,12 @@ export const projects = [
     line: 'Break a simulated online store and trace the fault. A small neural network, written from scratch in NumPy, points to the likely origin.',
     tech: ['Python', 'NumPy', 'FastAPI', 'React', 'TypeScript', 'SQLite'],
     url: G + 'abdulksyed10/Faultline',
-    shot: [
-      'faultline-investigation',
-      'Faultline investigates a simulated outage and names Postgres as the likely origin.',
+    shots: [
+      [
+        'faultline-investigation',
+        'Faultline investigates a simulated outage and names Postgres as the likely origin.',
+      ],
+      ['faultline-home', "Faultline's opening page: understand how a service failure affects a system."],
     ],
   },
   {
@@ -112,9 +129,15 @@ export const projects = [
       'Google Cloud',
     ],
     url: G + 'abdulksyed10/tenderlens-agentic-ai',
-    shot: [
-      'tenderlens-analysis',
-      'TenderLens recommends a conditional bid for its example files, scored 78 out of 100.',
+    shots: [
+      [
+        'tenderlens-analysis',
+        'TenderLens recommends a conditional bid for its example files, scored 78 out of 100.',
+      ],
+      [
+        'tenderlens-checklist',
+        'The TenderLens checklist for its example files. Each requirement is marked compliant, partial or a gap, with its risk.',
+      ],
     ],
   },
   {
@@ -139,6 +162,16 @@ export const projects = [
       'SQL',
     ],
     url: G + 'CS4800-expense-tracker/Project',
+    shots: [
+      [
+        'pennywise-overview',
+        'The PennyWise overview: a monthly budget, and how much of each category is spent.',
+      ],
+      [
+        'pennywise-expenses',
+        'PennyWise lists expenses, with one pharmacy purchase split into healthcare and toiletries.',
+      ],
+    ],
   },
   {
     id: 'dr',
@@ -150,6 +183,13 @@ export const projects = [
     line: "I led shape detection for Cal Poly Pomona's student drone team, training YOLOv5 on images taken at 90 feet.",
     tech: ['Python', 'PyTorch', 'YOLOv5', 'OpenCV', 'Pandas', 'NumPy', 'Docker', 'Jira'],
     url: G + 'MarcCruzs/ODLC_Machine_Inferencing_System',
+    shots: [
+      [
+        'drone-accuracy',
+        'A confusion matrix from training. The model is strongest on rectangles, triangles, semicircles and quarter circles, and weakest on pentagons.',
+      ],
+      ['drone-detections', 'Shapes the model found in test images, each labelled with its confidence.'],
+    ],
   },
   {
     id: 'th',
@@ -194,6 +234,12 @@ export const projects = [
     line: 'A Figma plugin that stops accessibility problems at the design stage, before any code is written.',
     tech: ['JavaScript', 'Figma API', 'HTML and CSS', 'WCAG auditing'],
     url: G + 'abdulksyed10/Figma-plugin-tool',
+    shots: [
+      [
+        'figma-checker-report',
+        'The plugin reports a small button and low-contrast text in a sample design, with a suggested fix for each.',
+      ],
+    ],
   },
   {
     id: 'nb',
@@ -205,6 +251,12 @@ export const projects = [
     line: 'Which team wins the title? We compared five kinds of model on NBA team stats from 1996-97 to 2023-24.',
     tech: ['Python', 'scikit-learn', 'Pandas', 'NumPy', 'Matplotlib'],
     url: G + 'abdulksyed10/CS2410FinalProject',
+    shots: [
+      [
+        'nba-champions-points',
+        'Average points a game for each champion since 1997, beside every team from the first and latest seasons.',
+      ],
+    ],
   },
   {
     id: 'tx',
@@ -216,6 +268,12 @@ export const projects = [
     line: 'A two-person UC Irvine project that sorts online comments into six kinds of toxicity, from Naive Bayes through to BERT and RoBERTa.',
     tech: ['Python', 'PyTorch', 'Hugging Face', 'scikit-learn', 'Pandas', 'NumPy', 'Matplotlib'],
     url: G + 'abdulksyed10/CS273A-FinalProject',
+    shots: [
+      [
+        'toxic-comments-models',
+        'F1 scores for the classical models. Logistic regression and SVMs come out ahead of Naive Bayes and FastText.',
+      ],
+    ],
   },
   {
     id: 'st',

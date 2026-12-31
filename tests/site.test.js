@@ -16,6 +16,14 @@ for (const page of pages) {
     assert.equal(html.includes('<!--page-'), false);
   });
 
+  test(`${page} uses each id once`, () => {
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(
+      ids.filter((id, index) => ids.indexOf(id) !== index),
+      [],
+    );
+  });
+
   test(`${page} has no placeholder text`, () => {
     assert.doesNotMatch(html, /\[ABDUL|TODO|[Ll]orem|Interface illustration/);
   });

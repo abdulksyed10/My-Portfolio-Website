@@ -1,5 +1,8 @@
 import * as T from 'three';
 import { drivers } from '../data/drivers.js';
+import { drive, follow } from './drive.js';
+import { scorePicks, sum } from './score.js';
+import { scoreRace } from './scoring.js';
 import { S, HW, N, pts, on, LEN, START, cross, dip } from './track.js';
 const $ = (i) => document.getElementById(i),
   still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -356,7 +359,14 @@ let mode = 'pick',
   H = 1,
   narrow = false,
   last = 0,
-  laps = 22;
+  laps = 1,
+  driving = false, // the visitor has the wheel
+  view = 'top', // 'top', or the index of the driver to follow
+  clock = 0,
+  shift = 0,
+  finished = []; // drivers who have finished, in order, when the visitor drives
+const LAP = 22; // seconds
+const steer = { left: false, right: false, brake: false };
 const home = () => {
   const w = narrow ? 29.6 : 31,
     dist = w / 2 / Math.tan((cam.fov * Math.PI) / 360) / cam.aspect,
@@ -365,17 +375,31 @@ const home = () => {
     l = new T.Vector3(0, 0, tz);
   return [new T.Vector3(mx * 1.2, dist * up, dist * Math.sqrt(1 - up * up) + tz + my * 0.8), l];
 };
+const boardWidth = () => (narrow ? 0 : $('board').offsetWidth + 72);
+/** Straight down, with the whole track in the space the board leaves free. */
+const above = () => {
+  const free = W - boardWidth(),
+    head = narrow ? 64 : 80,
+    room = H - head - (narrow ? H * 0.11 : 150),
+    upp = Math.max(30 / free, 10.6 / room), // track units in one pixel
+    dist = (H * upp) / 2 / Math.tan((cam.fov * Math.PI) / 360),
+    x = (W / 2 - shift - free / 2) * upp,
+    z = (H / 2 - (narrow ? 0 : H * 0.075) - head - room / 2) * upp;
+  return [new T.Vector3(x, dist, z + dist * 0.002), new T.Vector3(x, 0, z)];
+};
+/** Slides the picture sideways, so what matters isn't behind the board. */
+function aim(to, k) {
+  shift = narrow ? 0 : shift + (to - shift) * k;
+  if (narrow) cam.clearViewOffset();
+  else cam.setViewOffset(W, H, shift, H * 0.075, W, H);
+  cam.updateProjectionMatrix();
+}
 function size() {
   W = canvas.clientWidth;
   H = canvas.clientHeight;
   narrow = innerWidth <= 820;
   cam.aspect = W / H;
-  if (narrow) cam.clearViewOffset();
-  else cam.setViewOffset(W, H, W * 0.015, H * 0.075, W, H);
-  cam.updateProjectionMatrix();
-  const far = narrow ? 70 : 34;
-  sc.fog.near = far;
-  sc.fog.far = far * 2.4;
+  aim(W * 0.015, 1);
   if (R) {
     R.setPixelRatio(Math.min(devicePixelRatio, 2));
     R.setSize(W, H, false);
@@ -387,69 +411,164 @@ function size() {
   }
   if (still) draw(performance.now());
 }
+const watching = "Who's on the podium?";
 function board() {
   $('drivers').innerHTML = D.map((d) => {
-    const k = picks.indexOf(d.i);
-    return `<li><button class="d" style="--c:${d.c}" data-i="${d.i}" aria-pressed="${k >= 0}"><i></i>${d.n}${k >= 0 ? `<b>P${k + 1}</b>` : ''}</button></li>`;
+    const k = picks.indexOf(d.i),
+      mark = driving ? 'You' : `P${k + 1}`;
+    return `<li><button class="d" style="--c:${d.c}" data-i="${d.i}" aria-pressed="${k >= 0}"><i></i>${d.n}${k >= 0 ? `<b>${mark}</b>` : ''}</button></li>`;
   }).join('');
-  const n = 3 - picks.length;
+  const n = (driving ? 1 : 3) - picks.length;
+  $('bt').textContent = driving ? 'Pick your car' : watching;
+  $('bp').textContent = driving
+    ? 'Steer and brake. The throttle looks after itself.'
+    : 'Pick first, second and third. The drivers are made up.';
   $('go').disabled = n > 0;
-  $('go').textContent = n ? `Pick ${n} more` : 'Lock in and race';
+  $('go').textContent = driving
+    ? n
+      ? 'Pick a car'
+      : 'Start your engine'
+    : n
+      ? `Pick ${n} more`
+      : 'Lock in and race';
+  for (const b of $('style').children) b.ariaPressed = String((b.dataset.style === 'drive') === driving);
+  $('laps').textContent = `${laps} ${laps === 1 ? 'lap' : 'laps'}`;
+  $('fewer').disabled = laps === 1;
+  $('more').disabled = laps === 5;
 }
+$('style').onclick = (e) => {
+  if (!e.target.dataset.style || mode !== 'pick') return;
+  driving = e.target.dataset.style === 'drive';
+  picks = [];
+  board();
+};
+for (const [id, by] of [
+  ['fewer', -1],
+  ['more', 1],
+])
+  $(id).onclick = () => {
+    laps = Math.min(5, Math.max(1, laps + by));
+    board();
+    if ($(id).disabled) $(by > 0 ? 'fewer' : 'more').focus();
+  };
 $('drivers').onclick = (e) => {
   const b = e.target.closest('.d');
   if (!b || mode !== 'pick') return;
   const i = +b.dataset.i,
     k = picks.indexOf(i);
   if (k >= 0) picks.splice(k, 1);
+  else if (driving) picks = [i];
   else if (picks.length < 3) picks.push(i);
   board();
   $('drivers').querySelector(`[data-i="${i}"]`).focus();
 };
+// cameras
+$('cams').innerHTML =
+  '<button type="button" data-view="top">From above</button>' +
+  D.map((d) => `<button type="button" data-view="${d.i}" style="--c:${d.c}"><i></i>${d.n}</button>`).join('');
+const setView = (v) => {
+  view = v;
+  for (const b of $('cams').children) b.ariaPressed = String(b.dataset.view === String(v));
+};
+$('cams').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (b) setView(b.dataset.view === 'top' ? 'top' : +b.dataset.view);
+};
+// steering: arrow keys anywhere while driving, or the buttons
+const keys = {
+  ArrowLeft: 'left',
+  ArrowRight: 'right',
+  ArrowDown: 'brake',
+  ArrowUp: '',
+  ' ': 'brake',
+};
+const typing = (e) => e.target.closest?.('input, textarea, #radio');
+const onKey = (down) => (e) => {
+  if (!driving || (mode !== 'race' && mode !== 'lights') || !(e.key in keys) || typing(e)) return;
+  if (e.key === ' ' && e.target.closest?.('#cams, #hold')) return;
+  e.preventDefault();
+  if (keys[e.key]) steer[keys[e.key]] = down;
+};
+addEventListener('keydown', onKey(true));
+addEventListener('keyup', onKey(false));
+const letGo = () => Object.keys(steer).forEach((k) => (steer[k] = false));
+addEventListener('blur', letGo);
+for (const b of $('pads').querySelectorAll('button')) {
+  const set = (v) => () => (steer[b.dataset.steer] = v);
+  b.onpointerdown = (e) => {
+    b.setPointerCapture(e.pointerId);
+    set(true)();
+  };
+  b.onpointerup = b.onpointercancel = b.onlostpointercapture = set(false);
+  b.oncontextmenu = (e) => e.preventDefault();
+}
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const place = (n) => ['1st', '2nd', '3rd', '4th', '5th', '6th'][n];
 const tower = (done) => {
+  const won =
+    done && !driving
+      ? scorePicks(
+          picks,
+          order.slice(0, 3).map((d) => d.i),
+        )
+      : [];
   $('tower').innerHTML = order
     .map((d, k) => {
       const p = picks.indexOf(d.i),
-        hit = done && p === k;
-      return `<li class="${hit ? 'hit' : ''}" style="--c:${d.c}"><span>${k + 1}</span><i></i>${d.n}${p >= 0 ? `<em>${hit ? 'Correct' : `You said P${p + 1}`}</em>` : ''}</li>`;
+        got = won[p];
+      const note = p < 0 ? '' : driving ? 'You' : got === undefined ? `You said P${p + 1}` : `+${got}`;
+      return `<li class="${got || (driving && p === 0) ? 'hit' : ''}" style="--c:${d.c}"><span>${k + 1}</span><i></i>${d.n}${note && `<em>${note}</em>`}</li>`;
     })
     .join('');
 };
-let pts3 = 3,
-  runs = 1,
-  eg = true;
+const racing = (on) => {
+  $('stage').classList.toggle('racing', on);
+  $('tower').hidden = !on;
+  $('drivers').hidden = on;
+  $('setup').hidden = on;
+  $('hud').hidden = !on || still;
+  $('pads').hidden = !on || !driving;
+  $('toscore').hidden = true;
+};
+function again() {
+  mode = 'pick';
+  picks = [];
+  chase = null;
+  letGo();
+  racing(false);
+  grid();
+  board();
+}
 $('go').onclick = async () => {
-  if (mode === 'done') {
-    mode = 'pick';
-    picks = [];
-    chase = null;
-    $('stage').classList.remove('racing');
-    $('tower').hidden = true;
-    $('drivers').hidden = false;
-    $('bt').textContent = "Who's on the podium?";
-    $('bp').textContent = 'Pick first, second and third. The drivers are made up.';
-    grid();
-    board();
+  if (mode === 'done') return again();
+  if (mode === 'race') {
+    if (driving) return again();
+    if (paused) hold(false);
+    t0 = performance.now() - held - LAP * laps * 1000;
     return;
   }
   if (mode !== 'pick') return;
-  if (paused) $('pause').click();
+  if (paused) hold(false);
   mode = 'lights';
-  $('stage').classList.add('racing');
+  order = [...D];
+  racing(true);
+  setView(driving ? picks[0] : 'top');
   if (narrow) $('stage').scrollIntoView();
-  $('go').disabled = true;
-  $('go').textContent = 'Picks are locked';
+  $('go').textContent = 'Get ready';
   $('bt').textContent = 'Lights';
   $('bp').textContent = 'Five red lights, then they go.';
-  $('drivers').hidden = true;
-  $('tower').hidden = false;
   tower();
+  grid();
   for (const d of D) {
-    d.a = 0.97 + Math.random() * 0.06;
+    d.a = Math.random() * 0.06 - 0.03;
     d.w = Math.random() * 6;
     d.z = 0.012 + Math.random() * 0.012;
+    d.skill = 0.8 + Math.random() * 0.13;
+    d.v = 0;
+    d.lost = 0;
   }
+  finished = [];
+  clock = 0;
   chase = D[picks[0]];
   if (!still) {
     const l = $('lights'),
@@ -463,16 +582,18 @@ $('go').onclick = async () => {
     b.forEach((x) => x.classList.remove('lit'));
     setTimeout(() => l.classList.remove('on'), 500);
   }
-  $('bt').textContent = 'Lights out';
-  $('bp').textContent = still
-    ? 'Result, without the animation.'
-    : `Riding with ${chase.n}, your pick to win.`;
+  $('bp').textContent = driving
+    ? 'Brake before the corners. Run wide and you lose power for a moment.'
+    : `Your pick to win is ${chase.n}. Choose a car to ride along.`;
+  $('go').textContent = driving ? 'Give up' : 'Skip to the result';
   t0 = performance.now() - held;
   mode = 'race';
-  for (const d of D) {
+  D.forEach((d, k) => {
     d.goal = undefined;
+    d.u = START - (0.62 + k * 0.62) / LEN;
+    d.off = k % 2 ? 0.17 : -0.17;
     d.t.visible = !still;
-  }
+  });
   if (still) {
     prog(1);
     finish();
@@ -481,35 +602,61 @@ $('go').onclick = async () => {
 function prog(t) {
   for (const d of D) {
     const e = t * t * (3 - 2 * t) * 0.35 + t * 0.65;
-    d.p = e * d.a + Math.sin(t * Math.PI) * Math.sin(t * 7 + d.w) * d.z;
+    d.p = e * (laps + d.a) + Math.sin(t * Math.PI) * Math.sin(t * 7 * laps + d.w) * d.z;
   }
   order = [...D].sort((a, b) => b.p - a.p);
 }
+/** One moment of a race with the visitor at the wheel. */
+function step(dt) {
+  clock += dt;
+  for (const d of D) {
+    if (d === chase) drive(d, { steer: steer.right - steer.left, brake: steer.brake }, dt);
+    else follow(d, dt);
+    d.p = d.u - START;
+    if (d.p >= laps && !finished.includes(d)) finished.push(d);
+  }
+  // nobody drives through the car in front
+  for (const d of D)
+    for (const q of D) {
+      const gap = (q.u - d.u) * LEN;
+      if (q !== d && gap > 0 && gap < 0.62 && Math.abs(q.off - d.off) < 0.24) {
+        d.v = Math.min(d.v, q.v * 0.96);
+        d.u = Math.min(d.u, q.u - 0.6 / LEN);
+      }
+    }
+  order = [...finished, ...D.filter((d) => !finished.includes(d)).sort((a, b) => b.u - a.u)];
+}
+const lapNow = () => {
+  const p = driving ? chase.p : Math.max(...D.map((d) => d.p));
+  return `Lap ${Math.min(laps, Math.max(1, Math.floor(p) + 1))} of ${laps}`;
+};
 function finish() {
   mode = 'done';
-  prog(1);
-  const s = picks.filter((p, k) => order[k].i === p).length;
+  letGo();
   tower(true);
-  $('bt').textContent = s === 3 ? 'You called it all' : s ? `${s} of 3 right` : 'None right this time';
-  $('bp').textContent =
-    `${order[0].n} wins. You score ${s} ${s === 1 ? 'point' : 'points'}, one for each correct place.`;
-  $('go').disabled = false;
+  $('hud').hidden = true;
+  $('pads').hidden = true;
+  if (driving) {
+    const k = order.indexOf(chase);
+    $('bt').textContent = k ? `You finished ${place(k)}` : 'You won!';
+    $('bp').textContent =
+      `${clock.toFixed(1)} seconds for ${laps} ${laps === 1 ? 'lap' : 'laps'}.${k ? ` ${order[0].n} won.` : ''}`;
+  } else {
+    const names = (list) => list.map((d) => d.n),
+      s = sum(
+        scorePicks(
+          picks,
+          order.slice(0, 3).map((d) => d.i),
+        ),
+      );
+    $('bt').textContent = s === 9 ? 'You called it all' : `You score ${s} of 9`;
+    $('bp').textContent =
+      `${order[0].n} wins. An exact place earns 3, and the wrong step of the podium earns 1.`;
+    scoreRace(names(picks.map((i) => D[i])), names(order));
+    $('toscore').hidden = false;
+  }
   $('go').textContent = 'Race again';
-  $('go').focus({ preventScroll: true });
-  pts3 = s || 3;
-  eg = !s;
-  runs = 1;
-  show();
 }
-const show = () => {
-  $('total').textContent = pts3;
-  $('runs').textContent =
-    `${eg ? 'Example' : 'Your'} ${pts3 === 1 ? 'point' : 'points'} after ${runs} scoring ${runs === 1 ? 'run' : 'runs'}`;
-};
-$('again').onclick = () => {
-  runs++;
-  show();
-};
 function grid() {
   D.forEach((d, k) => {
     d.p = 0;
@@ -518,14 +665,15 @@ function grid() {
   });
 }
 const lane = (i) => ((i % 3) - 1) * 0.26;
-// nobody drives through anybody: the car behind moves to whichever lane is free
+// the car behind moves to whichever lane is free
 function lanes(dt) {
-  const put = [];
+  const put = driving ? [{ o: chase.off, u: chase.u }] : [];
   for (const d of order) {
+    if (driving && d === chase) continue;
     const free = [-0.26, 0, 0.26]
       .map((o) => ({
         o,
-        hit: put.some((q) => q.o === o && Math.abs(q.u - d.u) * LEN < 0.8),
+        hit: put.some((q) => Math.abs(q.o - o) < 0.24 && Math.abs(q.u - d.u) * LEN < 0.8),
         c: Math.abs(o - d.goal) * 2 + Math.abs(o - d.off),
       }))
       .sort((a, b) => a.hit - b.hit || a.c - b.c)[0];
@@ -534,8 +682,21 @@ function lanes(dt) {
     d.off += (d.goal - d.off) * (1 - Math.exp(-dt * 7));
   }
 }
+const spot = new T.Vector3();
+/** Three-letter names beside the cars, seen from above on a big screen. */
+function tags(on) {
+  $('tags').hidden = !on;
+  if (!on) return;
+  D.forEach((d, i) => {
+    spot.copy(d.m.position).project(cam);
+    $('tags').children[i].style.transform =
+      `translate(${((spot.x + 1) / 2) * W}px, ${((1 - spot.y) / 2) * H}px) translate(-50%, -190%)`;
+  });
+}
+$('tags').innerHTML = D.map((d) => `<b style="--c:${d.c}">${d.n.slice(0, 3).toUpperCase()}</b>`).join('');
 function draw(now) {
-  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+  const real = Math.min(0.5, Math.max(0, (now - last) / 1000)),
+    dt = Math.min(0.05, real);
   last = now;
   if (mode === 'pick' || mode === 'lights') {
     if (!still && mode === 'pick')
@@ -547,49 +708,59 @@ function draw(now) {
     else grid();
   }
   if (mode === 'race') {
-    const t = Math.min(1, (now - t0) / (laps * 1000));
-    prog(t);
-    D.forEach((d, k) => {
-      d.u = START - ((0.62 + k * 0.62) / LEN) * (1 - t) + d.p;
-      if (t === 0 || d.goal === undefined) {
-        d.off = k % 2 ? 0.17 : -0.17;
-        d.goal = k % 2 ? 0.26 : -0.26;
-      }
-    });
+    const t = driving ? 0 : Math.min(1, (now - t0) / (laps * LAP * 1000));
+    if (driving) step(dt);
+    else {
+      prog(t);
+      D.forEach((d, k) => (d.u = START - ((0.62 + k * 0.62) / LEN) * (1 - t) + d.p));
+    }
+    for (const d of D) d.goal ??= d.off > 0 ? 0.26 : -0.26;
     lanes(dt);
     for (const d of D) {
       seat(d, d.u, d.off);
+      if (d.lost) d.m.rotateY(Math.sin(clock * 34) * 0.16);
       trail(d, d.u, d.off);
     }
     if (now - tw > 250) {
       tw = now;
       tower();
+      $('bt').textContent = lapNow();
     }
-    if (t >= 1) finish();
+    if (driving ? finished.includes(chase) : t >= 1) finish();
   }
   let a,
     b,
     fast = false,
-    k = 1 - Math.exp(-dt * 2.6);
-  if ((mode === 'race' && now - t0 < laps * 1000 - 1800) || mode === 'lights') {
-    const kk = D.indexOf(chase),
-      t = mode === 'race' ? Math.min(1, (now - t0) / (laps * 1000)) : 0,
-      u = START - ((0.62 + kk * 0.62) / LEN) * (1 - t) + chase.p,
-      p = at(u - 1.9 / LEN),
-      q = at(u + 1.1 / LEN),
+    k = 1 - Math.exp(-real * 2.6);
+  const live = mode === 'race' || mode === 'lights',
+    top = live && view === 'top';
+  if (live && !top) {
+    const d = D[view],
+      kk = view,
+      mine = driving && d === chase,
+      u = mode === 'race' ? d.u : START - (0.62 + kk * 0.62) / LEN,
+      p = at(u - (mine ? 2.3 : 1.9) / LEN),
+      q = at(u + (mine ? 1.7 : 1.1) / LEN),
       w = dip[((Math.round((u - 1.1 / LEN) * N) % N) + N) % N];
-    a = p.setY(p.y + 1 - 0.6 * w);
-    b = q.setY(q.y + 0.14);
+    a = p.setY(p.y + (mine ? 1.5 : 1) - (mine ? 1.05 : 0.6) * w);
+    b = q.lerp(d.m.position, 0.45).setY(q.y + 0.14);
     fast = true;
-    k = 1 - Math.exp(-dt * 7);
-  } else [a, b] = home();
+    k = 1 - Math.exp(-real * 7);
+  } else [a, b] = top ? above() : home();
   if (still) (([a, b] = home()), (k = 1));
+  aim(live && !top ? boardWidth() / 2 : W * 0.015, k);
   ex.lerp(a, k);
   if (fast && Math.abs(ex.y - a.y) < 1.2) ex.y = a.y;
   look.lerp(b, k);
   cam.position.copy(ex);
   cam.lookAt(look);
+  // cars grow a little from above, so they can still be told apart
+  const grow = top ? (narrow ? 2 : 1.35) : 1;
+  for (const d of D) d.m.scale.setScalar(d.m.scale.x + (0.75 * grow - d.m.scale.x) * k);
+  sc.fog.near = Math.max(narrow ? 70 : 34, ex.y * 1.3);
+  sc.fog.far = sc.fog.near * 2.4;
   R?.render(sc, cam);
+  tags(top && !narrow);
 }
 let tw = 0;
 function trail(d, u, off) {
@@ -621,13 +792,16 @@ let vis = true,
   paused = false,
   pausedAt = 0,
   held = 0;
-$('pause').hidden = still;
-$('pause').onclick = () => {
-  paused = !paused;
-  if (paused) pausedAt = performance.now();
+function hold(v) {
+  paused = v;
+  if (v) pausedAt = performance.now();
   else held += performance.now() - pausedAt;
-  $('pause').textContent = paused ? 'Move the cars' : 'Pause the cars';
-};
+  $('pause').textContent = v ? 'Move the cars' : 'Pause the cars';
+  $('hold').textContent = v ? 'Resume' : 'Pause';
+}
+$('pause').hidden = still;
+$('pause').onclick = $('hold').onclick = () => hold(!paused);
+if (still) $('setup').hidden = true;
 const io = new IntersectionObserver(([e]) => (vis = e.isIntersecting));
 io.observe(canvas);
 const ro = new ResizeObserver(size);
@@ -637,6 +811,6 @@ board();
 size();
 if (!still)
   (function f(n) {
-    if (vis && !(paused && mode === 'pick')) draw(n - held);
+    if (vis && !paused) draw(n - held);
     requestAnimationFrame(f);
   })(performance.now());

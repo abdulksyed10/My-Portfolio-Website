@@ -77,3 +77,15 @@
     animation: none !important;
   }
 }
+@media (max-width: 820px) {
+  header {
+    font-size: 16px;
+  }
+  header .rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

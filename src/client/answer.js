@@ -46,7 +46,7 @@ const F = [
   {
     id: 'built',
     k: 'project projects built build made portfolio best apps show shipped',
-    a: 'Start with P1 Predictions, a Formula 1 game more than 100 fans have used. Then ShareCollectibles, a private catalog for collectors, and Faultline, which traces simulated outages with a neural network he wrote from scratch. The squad has 18 projects in all.',
+    a: 'Start with P1 Predictions, where more than 100 fans have predicted real Formula 1 races. Then ShareCollectibles, a private catalog for collectors, and Faultline, which traces simulated outages with a neural network he wrote from scratch. The squad has 18 projects in all.',
     go: ['See the squad', '#projects'],
     n: ['Tell me about P1 Predictions', 'Tell me about ShareCollectibles'],
   },
