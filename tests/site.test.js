@@ -24,6 +24,13 @@ for (const page of pages) {
     );
   });
 
+  test(`${page} opens links that leave the page in a new tab`, () => {
+    for (const [link, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
+      const stays = /^(\/?#|mailto:)|^\/$/.test(href);
+      assert.equal(link.includes('target="_blank"'), !stays, `${href} opens in the wrong place`);
+    }
+  });
+
   test(`${page} has no placeholder text`, () => {
     assert.doesNotMatch(html, /\[ABDUL|TODO|[Ll]orem|Interface illustration/);
   });

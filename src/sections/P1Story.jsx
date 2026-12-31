@@ -1,3 +1,5 @@
+import { NewTab } from '../components/NewTab.jsx';
+
 export function P1Story() {
   return (
     <>
@@ -17,7 +19,7 @@ export function P1Story() {
               </p>
               <p>I designed and built it alone, with Next.js, TypeScript and Supabase.</p>
               <p>
-                <a href="https://www.p1withmattandtommyfanpredictions.com">Visit P1 Predictions</a>
+                <NewTab href="https://www.p1withmattandtommyfanpredictions.com">Visit P1 Predictions</NewTab>
               </p>
             </div>
             <figure>

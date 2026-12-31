@@ -131,6 +131,15 @@ function put() {
   $('sk2').style.stopColor = mix(sky[i][1], sky[i + 1][1], s - i);
 }
 let idx = 0;
+/** Long stops scroll inside the card, so the keyboard has to reach it. */
+function scrolls() {
+  const post = $('post'),
+    long = post.scrollHeight > post.clientHeight + 2;
+  post.classList.toggle('long', long);
+  if (long) post.tabIndex = 0;
+  else post.removeAttribute('tabindex');
+}
+document.fonts.ready.then(scrolls);
 function go(i) {
   idx = Math.max(0, Math.min(K.length - 1, i));
   const k = K[idx];
@@ -138,6 +147,9 @@ function go(i) {
   $('when').textContent = k.when;
   $('stop').textContent = k.title;
   $('what').textContent = k.text;
+  $('details').innerHTML = (k.more || []).map((line) => `<li>${line}</li>`).join('');
+  $('post').scrollTop = 0;
+  scrolls();
   $('back').disabled = !idx;
   $('fwd').disabled = idx === K.length - 1;
   for (const [j, b] of [...$('stops').children].entries()) b.firstChild.ariaPressed = String(j === idx);
@@ -166,6 +178,7 @@ const fit = () => {
   const r = $('hike').getBoundingClientRect(),
     w = Math.max(520, (760 * r.width) / r.height);
   $('hike').setAttribute('viewBox', `0 0 ${w} 760`);
+  scrolls();
   put();
 };
 const ro = new ResizeObserver(fit);

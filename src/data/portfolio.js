@@ -156,6 +156,7 @@ export const projects = [
       'Expo',
       'JavaScript',
       'Plaid',
+      'Insomnia',
       'AWS',
       'MySQL',
       'Docker',
@@ -460,7 +461,12 @@ export const trail = [
     t: 0.44,
     when: 'June 2023',
     title: 'Prime Healthcare, part-time',
-    text: 'Joined IT support while finishing my degree.',
+    text: 'Joined as an IT Support Specialist in Ontario, California, while finishing my degree.',
+    more: [
+      'I work directly with clinical and administrative staff to solve problems with applications, access and workflows.',
+      "When I can't fix something, I pass it on with clear steps to reproduce it.",
+      'I still work here, so the trail carries on from this stop.',
+    ],
   },
   {
     t: 0.59,
@@ -473,6 +479,12 @@ export const trail = [
     when: 'September 2024',
     title: 'Two climbs at once',
     text: "Went full-time at Prime Healthcare, supporting staff at more than 50 hospitals, and started a master's at UC Irvine.",
+    more: [
+      'The work covers more than 50 hospitals, with over 300 incidents a week resolved through ServiceNow.',
+      'I helped improve first call resolution by 10% by studying past tickets and asking more detailed questions.',
+      'I test workflows, reproduce issues and check new releases before they go live.',
+      "I'm designing AI help desk automation that gathers details before an agent picks up, fills in the ServiceNow ticket, and helps sort and route it.",
+    ],
   },
   {
     t: 1,

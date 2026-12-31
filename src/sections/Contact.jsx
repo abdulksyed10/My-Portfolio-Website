@@ -1,3 +1,5 @@
+import { NewTab } from '../components/NewTab.jsx';
+
 export function Contact() {
   return (
     <>
@@ -9,8 +11,9 @@ export function Contact() {
             <div>
               <p className="lead">
                 Email me at <a href="mailto:abdulksyed10@gmail.com">abdulksyed10@gmail.com</a>, or use the
-                form. I'm also on <a href="https://www.linkedin.com/in/abdul-kalam-syed/">LinkedIn</a> and{' '}
-                <a href="https://github.com/abdulksyed10">GitHub</a>.
+                form. I'm also on{' '}
+                <NewTab href="https://www.linkedin.com/in/abdul-kalam-syed/">LinkedIn</NewTab> and{' '}
+                <NewTab href="https://github.com/abdulksyed10">GitHub</NewTab>.
               </p>
               <svg id="flag" viewBox="0 0 260 190" aria-hidden="true">
                 <path d="M20 4V186" stroke="#17102b" strokeWidth="9" strokeLinecap="round" />

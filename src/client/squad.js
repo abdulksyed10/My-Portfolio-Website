@@ -1,3 +1,4 @@
+import { linkHtml } from './link.js';
 import { projects as P, slots } from '../data/portfolio.js';
 const $ = (i) => document.getElementById(i),
   still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -156,7 +157,7 @@ const link = (p) => {
       : p.url.includes('github.com')
         ? 'See the code'
         : 'Open the live site';
-  return `<a href="${p.url}">${text}</a>`;
+  return linkHtml(p.url, text);
 };
 function pick(p, go = true) {
   on = p;

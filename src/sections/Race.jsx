@@ -1,4 +1,6 @@
+import { NewTab } from '../components/NewTab.jsx';
 import { drivers } from '../data/drivers.js';
+import { site } from '../data/site.js';
 
 export function Race() {
   return (
@@ -22,6 +24,9 @@ export function Race() {
           <p>
             I'm Abdul, a software engineer who likes Formula 1, soccer, cricket and hiking. So I built my
             portfolio out of them. Call the podium, or take the wheel.
+          </p>
+          <p>
+            Short on time? <NewTab href={site.resume}>Read my resume</NewTab> for the quick version.
           </p>
           <button id="pause" type="button" hidden>
             Pause the cars

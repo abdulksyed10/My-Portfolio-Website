@@ -1,3 +1,4 @@
+import { NewTab } from '../components/NewTab.jsx';
 import { projects } from '../data/portfolio.js';
 
 export function Squad() {
@@ -40,7 +41,7 @@ export function Squad() {
                 <h3>{project.name}</h3>
                 <p>{project.line}</p>
                 <p>{project.tech.join(', ')}</p>
-                {project.url && <a href={project.url}>Open {project.name}</a>}
+                {project.url[0] !== '#' && <NewTab href={project.url}>Open {project.name}</NewTab>}
               </div>
             ))}
           </noscript>

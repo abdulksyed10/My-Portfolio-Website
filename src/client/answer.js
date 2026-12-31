@@ -178,6 +178,7 @@ export function answer(q) {
       if (m) s += 1 / Math.sqrt(df[m]) + (m === x ? 0.1 : 0);
     }
     if (/\b(find|found|result)/.test(low) && f.id === 'find') s += 0.6;
+    if (/ (resume|cv) /.test(low) && f.id === 'cv') s += 1;
     if (low.includes(' where ') && f.id === 'edu' && s) s += 0.3;
     if (/ (he|abdul) stud(y|ied) /.test(low) && f.id === 'edu') s += 1;
     if (s > score) {

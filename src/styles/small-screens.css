@@ -52,7 +52,7 @@
   .post {
     margin-top: 14px;
     padding: 18px;
-    min-height: 216px;
+    height: 216px;
   }
   .post h3 {
     font-size: 30px;
