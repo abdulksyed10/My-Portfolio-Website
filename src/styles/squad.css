@@ -15,6 +15,7 @@
   align-items: stretch;
 }
 #pitch {
+  isolation: isolate;
   position: relative;
   align-self: start;
   width: 100%;
@@ -127,17 +128,82 @@
   min-height: 44px;
   font-weight: 600;
 }
-#card img {
+#card > .shots {
+  padding: 0;
+}
+.shots button {
   display: block;
-  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.shots button[hidden] {
+  display: none;
+}
+.shot {
+  width: 100%;
+  cursor: zoom-in;
+}
+.shots img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16/10;
-  object-fit: cover;
-  object-position: top left;
+}
+.shot img {
   border-top: 4px solid #0d3b1f;
 }
-
+.thumbs {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #0d3b1f;
+}
+.thumbs button {
+  width: 96px;
+  border: 3px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.thumbs button[aria-pressed='true'] {
+  border-color: #ffd23f;
+}
+#card .thumbs :focus-visible {
+  outline-color: #fff;
+}
+#card .shot:focus-visible {
+  outline-offset: -6px;
+}
+#zoom {
+  width: min(1240px, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #0d3b1f;
+  color: #fff;
+}
+#zoom::backdrop {
+  background: #07130bd9;
+}
+#zoom form {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px;
+}
+#zoom button {
+  min-height: 44px;
+  padding: 6px 18px;
+  border: 2px solid #fff;
+  border-radius: 9px;
+  background: none;
+  font-weight: 600;
+}
+#zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 #card .acts {
   display: flex;
   flex-wrap: wrap;

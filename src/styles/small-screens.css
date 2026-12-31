@@ -52,7 +52,7 @@
   .post {
     margin-top: 14px;
     padding: 18px;
-    min-height: 216px;
+    height: 216px;
   }
   .post h3 {
     font-size: 30px;
@@ -75,5 +75,17 @@
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
+  }
+}
+@media (max-width: 820px) {
+  header {
+    font-size: 16px;
+  }
+  header .rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

@@ -1,31 +1,47 @@
 const $ = (i) => document.getElementById(i);
 // shop
+/**
+ * Each fault: b is its box in percent, bad is what's wrong, why says who it stops,
+ * fix is the repair, and rule is the WCAG 2.2 criterion it breaks.
+ */
 const F = [
   {
     k: 'logo',
     b: [3, 2.5, 25, 9],
     bad: 'The logo is a picture with no text alternative.',
+    why: 'A blind visitor hears "image" and never learns whose shop they\'re in.',
+    fix: "Give the picture alt text with the shop's name.",
+    rule: '1.1.1 Non-text content',
     was: 'image',
     now: 'image, Fern and Fig',
   },
   {
     k: 'cart',
     b: [88, 2.5, 9, 9.5],
-    bad: 'The basket button has no name. A screen reader only says "button".',
+    bad: 'The basket button is an icon with no name.',
+    why: 'A screen reader only says "button", so nobody using one can tell it leads to checkout.',
+    fix: 'Add a label the code can read, such as aria-label="Basket".',
+    rule: '4.1.2 Name, role, value',
     was: 'button',
     now: 'button, basket',
   },
   {
     k: 'title',
     b: [4, 18, 47, 17],
-    bad: "This looks like a heading, but the code only makes it big. It can't be jumped to.",
+    bad: 'This looks like a heading, but the code only makes the text big.',
+    why: "Many screen reader users skim a page by jumping between headings. This one isn't on the list.",
+    fix: 'Mark it up as a real heading, such as h1, and style that.',
+    rule: '1.3.1 Info and relationships',
     was: 'Plants that forgive you',
     now: 'heading, Plants that forgive you',
   },
   {
     k: 'faint',
     b: [4, 36, 42, 8],
-    bad: "Pale grey on white. Many people can't read this.",
+    bad: 'Pale gray text on white. The contrast is about 1.4 to 1.',
+    why: 'People with low vision, or anyone on a phone in the sun, will miss the free delivery.',
+    fix: 'Darken the text to reach at least 4.5 to 1. The fixed version is 8.7 to 1.',
+    rule: '1.4.3 Contrast (minimum)',
     was: 'Free delivery this week (faint)',
     now: 'Free delivery this week',
   },
@@ -33,36 +49,54 @@ const F = [
     k: 'photo',
     b: [53, 16, 44, 33],
     bad: 'The main photo has no text alternative.',
+    why: 'It\'s the biggest thing on the page, and a blind visitor only hears "image".',
+    fix: 'Describe it in a few words, like "a tall fern in a blue pot".',
+    rule: '1.1.1 Non-text content',
     was: 'image',
     now: 'image, a tall fern in a blue pot',
   },
   {
     k: 'heart',
-    b: [24, 55.5, 7.5, 8.5],
+    b: [24, 56.3, 7.5, 7.7],
     bad: 'The heart is a button with no name.',
+    why: 'A screen reader says "button" but not what it does or which plant it\'s for.',
+    fix: 'Name it for the action and the plant: "Save snake plant".',
+    rule: '4.1.2 Name, role, value',
     was: 'button',
     now: 'button, save snake plant',
   },
   {
     k: 'add',
-    b: [70, 81, 23, 7],
-    bad: "It looks like a button, but the keyboard can't reach it.",
+    b: [70.2, 80.8, 22.6, 7.5],
+    bad: "This one looks like the other two buttons, but it's only a colored box that reacts to a mouse.",
+    why: "Someone using a keyboard can't reach it, so they can't buy the cactus.",
+    fix: 'Use a real button element. It works with a keyboard for free.',
+    rule: '2.1.1 Keyboard',
     was: 'Add to basket',
     now: 'button, add cactus to basket',
   },
   {
     k: 'mail',
     b: [4, 91.5, 52, 6.5],
-    bad: 'The email box has no label.',
+    bad: 'The email box has no label, only gray example text.',
+    why: 'The example disappears once you start typing, and a screen reader may never say what the box is for.',
+    fix: 'Put a visible label beside it and connect the two in the code.',
+    rule: '3.3.2 Labels or instructions',
     was: 'edit text',
     now: 'edit text, email address',
   },
 ];
+const button = 'It is a real button, so it works with a keyboard and says its name.',
+  plant = (name) => `This one is fine. The picture has a text alternative, and "${name}" is real text.`;
 const OK = [
   { k: 'nav', b: [38, 3, 42, 8], ok: 'These links are fine. Each one has real text.' },
-  { k: 'shop', b: [4, 45, 26, 7.5], ok: 'This one is fine. It is a real button with a clear name.' },
-  { k: 'buy1', b: [8, 81, 23, 7], ok: 'This one is fine. It works with a keyboard and has a name.' },
-  { k: 'join', b: [58, 91.5, 18, 6.5], ok: 'This one is fine. It is a real button that says "Join".' },
+  { k: 'shop', b: [4, 45, 26, 7.5], ok: `This one is fine. ${button}` },
+  { k: 'pic1', b: [4, 56, 28.8, 24.2], ok: plant('Snake plant') },
+  { k: 'pic2', b: [35.6, 56, 28.8, 24.2], ok: plant('Monstera') },
+  { k: 'pic3', b: [67.2, 56, 28.8, 24.2], ok: plant('Cactus') },
+  { k: 'buy1', b: [7.2, 80.8, 22.6, 7.5], ok: `This one is fine. ${button}` },
+  { k: 'buy2', b: [38.6, 80.8, 22.6, 7.5], ok: `This one is fine. ${button}` },
+  { k: 'join', b: [58, 91.5, 18, 6.5], ok: `This one is fine. ${button}` },
 ];
 const names = {
   logo: 'Logo',
@@ -75,7 +109,11 @@ const names = {
   mail: 'Email box',
   nav: 'Menu links',
   shop: 'Shop now button',
+  pic1: 'First plant',
+  pic2: 'Second plant',
+  pic3: 'Third plant',
   buy1: 'Add to basket, first plant',
+  buy2: 'Add to basket, second plant',
   join: 'Join button',
 };
 let fixed = false;
@@ -138,15 +176,34 @@ function shop() {
     (f) => `<li class="${fixed ? 'now' : found.has(f.k) ? 'was' : ''}">${fixed ? f.now : f.was}</li>`,
   ).join('');
 }
+function say(text, details = []) {
+  const lead = document.createElement('p');
+  lead.textContent = text;
+  const list = document.createElement('dl');
+  for (const [term, detail] of details) {
+    const row = document.createElement('div');
+    row.append(document.createElement('dt'), document.createElement('dd'));
+    row.children[0].textContent = term;
+    row.children[1].textContent = detail;
+    list.append(row);
+  }
+  $('say').replaceChildren(lead, ...(details.length ? [list] : []));
+}
 $('shop').onclick = (e) => {
   const k = e.target.dataset?.k;
   if (!k) return;
   const q = [...F, ...OK].find((q) => q.k === k);
   found.add(k);
   const c = F.filter((f) => found.has(f.k)).length;
-  $('say').textContent =
-    (fixed && q.bad ? `Fixed. A screen reader now says "${q.now}".` : q.bad || q.ok) +
-    (c === 8 && q.bad && !fixed ? " That's all eight. Now fix them." : '');
+  if (!q.bad) say(q.ok);
+  else if (fixed) say(`Fixed. A screen reader now says "${q.now}".`);
+  else
+    say(q.bad, [
+      ['Who it stops', q.why],
+      ['The fix', q.fix],
+      ['The rule', `WCAG ${q.rule}`],
+      ...(c === 8 ? [['All eight found', 'Now press "Fix them all" and listen again.']] : []),
+    ]);
   shop();
 };
 $('fix').onclick = () => {
@@ -154,9 +211,11 @@ $('fix').onclick = () => {
   if (fixed) F.forEach((f) => found.add(f.k));
   else found.clear();
   $('fix').textContent = fixed ? 'Break it again' : 'Fix them all';
-  $('say').textContent = fixed
-    ? 'All eight fixed. The shop looks nearly the same, but listen to it now.'
-    : 'Broken again. Find all eight.';
+  say(
+    fixed
+      ? 'All eight fixed. The shop looks nearly the same, but listen to it now.'
+      : 'Broken again. Find all eight.',
+  );
   shop();
 };
 $('speak').onclick = () => {
@@ -175,7 +234,7 @@ $('speak').onclick = () => {
     $('speak').textContent = 'Stop';
     s.speak(u);
   } catch {
-    $('say').textContent = "This browser can't speak the page. The list below shows what you'd hear.";
+    say("This browser can't speak the page. The list below shows what you'd hear.");
   }
 };
 shop();

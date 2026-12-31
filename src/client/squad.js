@@ -1,3 +1,4 @@
+import { linkHtml } from './link.js';
 import { projects as P, slots } from '../data/portfolio.js';
 const $ = (i) => document.getElementById(i),
   still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -156,7 +157,7 @@ const link = (p) => {
       : p.url.includes('github.com')
         ? 'See the code'
         : 'Open the live site';
-  return `<a href="${p.url}">${text}</a>`;
+  return linkHtml(p.url, text);
 };
 function pick(p, go = true) {
   on = p;
@@ -181,6 +182,21 @@ const choose = (e) => {
 $('squad').onclick = choose;
 $('bench').onclick = choose;
 $('card').onclick = (e) => {
+  const thumb = e.target.closest('.thumbs button'),
+    shot = e.target.closest('.shot');
+  if (thumb) {
+    const all = [...thumb.parentElement.children];
+    all.forEach((b) => (b.ariaPressed = String(b === thumb)));
+    $('card')
+      .querySelectorAll('.shot')
+      .forEach((b, i) => (b.hidden = all[i] !== thumb));
+  }
+  if (shot) {
+    const from = shot.querySelector('img');
+    $('zoomimg').src = from.src;
+    $('zoomimg').alt = from.alt.replace(' Open larger.', '');
+    $('zoom').showModal();
+  }
   if (e.target.id !== 'sub') return;
   const slot = lineup.indexOf(starter.id),
     seat = bench.indexOf(on.id);
@@ -189,6 +205,7 @@ $('card').onclick = (e) => {
   pick(on);
   $('squad').querySelector(`button[data-id="${on.id}"]`).focus({ preventScroll: true });
 };
+$('zoom').onclick = (e) => e.target === $('zoom') && $('zoom').close();
 $('shapes').innerHTML = Object.keys(shapes)
   .map((s) => `<button type="button" aria-pressed="${s === shape}">${s}</button>`)
   .join('');

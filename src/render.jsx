@@ -41,7 +41,7 @@ export function renderPage(path, template) {
     </>,
   );
   const body = renderToStaticMarkup(
-    <Layout plain={!known}>
+    <Layout>
       <Page />
     </Layout>,
   );

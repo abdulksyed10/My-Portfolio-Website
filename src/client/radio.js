@@ -1,3 +1,4 @@
+import { leaves, linkHtml } from './link.js';
 import { answer } from './answer.js';
 const $ = (i) => document.getElementById(i);
 const box = $('radio'),
@@ -20,17 +21,15 @@ const say = (who, t, go) => {
   p.textContent = t;
   li.append(p);
   if (go) {
-    const a = document.createElement('a');
-    a.href = go[1];
-    a.textContent = go[0];
-    if (go[1][0] === '#')
+    li.insertAdjacentHTML('beforeend', linkHtml(go[1], go[0]));
+    const a = li.querySelector('a');
+    if (!leaves(go[1]))
       a.onclick = () => {
         if (innerWidth < 821) {
           box.hidden = true;
           $('rbtn').ariaExpanded = 'false';
         }
       };
-    li.append(a);
   }
   log.append(li);
   log.scrollTop = log.scrollHeight;

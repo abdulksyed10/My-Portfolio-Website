@@ -8,6 +8,7 @@ const cases = [
   ['What did his thesis find?', /13\.51.*1\.51/],
   ['How did he test them?', /150 public websites/],
   ['Where does he work?', /Prime Healthcare/],
+  ['show me his resume', /resume as a PDF/],
   ['What did he study?', /3\.84 GPA/],
   ['where did he study', /3\.84 GPA/],
   ['Tell me about P1 Predictions', /Formula 1/],

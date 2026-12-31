@@ -48,10 +48,11 @@ export function Trail() {
         </svg>
         <div className="txt">
           <h2>The trail so far</h2>
-          <div className="post" aria-live="polite">
+          <div className="post" id="post" role="group" aria-label="This stop" aria-live="polite">
             <p id="when"></p>
             <h3 id="stop"></h3>
             <p id="what"></p>
+            <ul id="details"></ul>
           </div>
         </div>
         <noscript>
@@ -61,7 +62,7 @@ export function Trail() {
                 <strong>
                   {stop.when}. {stop.title}.
                 </strong>{' '}
-                {stop.text}
+                {[stop.text, ...(stop.more || [])].join(' ')}
               </li>
             ))}
           </ol>

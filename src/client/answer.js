@@ -46,7 +46,7 @@ const F = [
   {
     id: 'built',
     k: 'project projects built build made portfolio best apps show shipped',
-    a: 'Start with P1 Predictions, a Formula 1 game more than 100 fans have used. Then ShareCollectibles, a private catalog for collectors, and Faultline, which traces simulated outages with a neural network he wrote from scratch. The squad has 18 projects in all.',
+    a: 'Start with P1 Predictions, where more than 100 fans have predicted real Formula 1 races. Then ShareCollectibles, a private catalog for collectors, and Faultline, which traces simulated outages with a neural network he wrote from scratch. The squad has 18 projects in all.',
     go: ['See the squad', '#projects'],
     n: ['Tell me about P1 Predictions', 'Tell me about ShareCollectibles'],
   },
@@ -178,6 +178,7 @@ export function answer(q) {
       if (m) s += 1 / Math.sqrt(df[m]) + (m === x ? 0.1 : 0);
     }
     if (/\b(find|found|result)/.test(low) && f.id === 'find') s += 0.6;
+    if (/ (resume|cv) /.test(low) && f.id === 'cv') s += 1;
     if (low.includes(' where ') && f.id === 'edu' && s) s += 0.3;
     if (/ (he|abdul) stud(y|ied) /.test(low) && f.id === 'edu') s += 1;
     if (s > score) {
